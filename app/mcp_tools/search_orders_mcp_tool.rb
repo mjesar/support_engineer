@@ -4,6 +4,13 @@ class SearchOrdersMcpTool < MCP::Tool
               "Each entry has the order id, status and dates. Use it when the customer does not know their " \
               "order id, then call get_order for the details of one order."
 
+  annotations(
+    read_only_hint: true,
+    destructive_hint: false,
+    idempotent_hint: true,
+    open_world_hint: false
+  )
+
   input_schema(
     properties: {
       customer_id: { type: "integer", description: "The customer id, for example 68585" },
