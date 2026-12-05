@@ -1,6 +1,6 @@
 # AI Support Engineer: Project and Course Plan
 
-Last updated: 2026-10-06
+Last updated: 2026-12-05
 
 ## 1. Overview
 
@@ -261,18 +261,19 @@ The project choice is locked. New project plans from other tools are not conside
 - [ ] RubyLLM support for Ollama embeddings confirmed
 - [ ] Blog platform chosen (DEV.to suggested)
 
-## 12. Current step: Lesson 4
+## 12. Current step: Lesson 5
 
 - [x] Lesson 1: a normal Rails app with real and planted data, tagged `lesson-01`. Details: [lessons/01-data-model-and-import.md](lessons/01-data-model-and-import.md)
 - [x] Lesson 2: the first LLM call and structured output, tagged `lesson-02`. Details: [lessons/02-first-llm-call.md](lessons/02-first-llm-call.md)
 - [x] Lesson 3: tool calling with read tools, tagged `lesson-03`. Details: [lessons/03-read-tools.md](lessons/03-read-tools.md)
-- [ ] Lesson 4: the agent loop, written by hand with no framework (branch `lesson-04-agent-loop`)
-  - [x] Read Groq's tool-calling format in its docs, then send one raw request in the console: `messages`, `tools`, the `tool_calls` in the reply, and the `tool` message that answers it
-  - [x] `LlmClient`: one small class that posts the messages and tool definitions to Groq and returns the assistant message
-  - [x] Tool definitions for the loop, and a name to service map that runs the four existing services
-  - [x] `AgentLoop`: keeps the messages (the context), calls the model, runs any tool calls, appends the results, repeats until the model answers
-  - [x] Safety rails: a step limit with a stop reason, an unknown tool name, arguments that are not valid JSON
-  - [x] A trace of the run: each model request, each tool call and its result, and the stop reason
-  - [x] Console proof: the same question through `AgentLoop` and through `SupportAgent` makes the same tool calls
-  - [x] Specs: one recorded run (order 4242), the step limit and the unknown tool with a stubbed client
-  - [ ] Lesson page with a loop diagram, a FAQ entry on the agent loop, a gem-gap line in `~/.claude/IDEAS.md` (RubyLLM already covers this), tag `lesson-04`
+- [x] Lesson 4: the agent loop, written by hand with no framework, tagged `lesson-04`. Details: [lessons/04-agent-loop.md](lessons/04-agent-loop.md)
+- [ ] Lesson 5: MCP server and Claude connector (branch `lesson-05-mcp-server`)
+  - [x] Add the official `mcp` gem
+  - [x] One `MCP::Tool` wrapper per read tool in `app/mcp_tools/`, each calling the same service as the agent, with `tool_name` set so the names match the agent's (`get_order`, `get_customer`, `get_shipment`, `search_orders`)
+  - [x] Console proof: `MCP::Server#handle_json` answers `tools/list` and `tools/call`, rejects an unknown tool and validates arguments against the schema
+  - [x] `SupportMcpServer`: the tool allowlist and a stateless Streamable HTTP transport with JSON replies, mounted at `/mcp`, checked with curl
+  - [x] A tunnel (ngrok): its hostname in `PUBLIC_HOST`, allowed by Rails `config.hosts` and by the transport's `allowed_hosts`
+  - [x] MCP Inspector connected over the tunnel
+  - [ ] Connect Claude as a custom connector and ask a support question that needs two tools
+  - [ ] Specs: each MCP tool (found, not found) and one request through `/mcp`
+  - [ ] Lesson page with a diagram (Claude, tunnel, transport, server, tool, service), FAQ entries, gem-gap check, tag `lesson-05`
