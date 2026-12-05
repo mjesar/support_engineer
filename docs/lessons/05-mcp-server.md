@@ -20,7 +20,20 @@ Last updated: 2026-12-05
 - [x] Specs: 34 examples for the tools, the token check, the server rules and the `/mcp` route
 - [ ] Pull request merged and tag `lesson-05`
 
+## Two clients, one set of services
+
+<p align="center">
+  <img src="../../assets/readme/two-clients.svg" alt="Diagram of two clients using the same services. Inside the Rails app, the support agent calls RubyLLM tools such as GetOrderTool directly. From outside, Claude on claude.ai sends POST /mcp with a bearer token through an ngrok tunnel; the MCP transport checks the host, the token and the arguments, then an MCP tool such as GetOrderMcpTool runs. Both kinds of tool are thin wrappers that call the same services, GetOrder, GetCustomer, GetShipment and SearchOrders, which read PostgreSQL." width="100%">
+</p>
+
+Both wrappers carry only a name, a description and a schema. The services are the one place that decides
+what data leaves the app, so a fix there (for example a currency next to prices) reaches the agent and
+Claude at once.
+
 ## How a request travels
+
+<details>
+<summary>Text version, step by step</summary>
 
 ```
 claude.ai (Anthropic's servers)
@@ -45,6 +58,8 @@ ngrok tunnel ──► Rails on localhost:3000
    ▼
    JSON-RPC result back: { content: [{ type: "text", text: "{...}" }], isError: false }
 ```
+
+</details>
 
 Each layer can refuse a request, and each refuses with a different answer, which made debugging quick:
 
