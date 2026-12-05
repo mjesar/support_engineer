@@ -1,7 +1,9 @@
 require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
-  config.hosts << ENV["PUBLIC_HOST"] if ENV["PUBLIC_HOST"].present?
+  # Any ngrok subdomain, so a new tunnel URL needs no config change. The MCP transport still accepts
+  # only the exact PUBLIC_HOST (see SupportMcpServer).
+  config.hosts << /.*\.ngrok-free\.app/
 
   # Settings specified here will take precedence over those in config/application.rb.
 
