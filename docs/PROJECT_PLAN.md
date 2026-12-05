@@ -1,6 +1,6 @@
 # AI Support Engineer: Project and Course Plan
 
-Last updated: 2026-10-06
+Last updated: 2026-12-05
 
 ## 1. Overview
 
@@ -191,13 +191,15 @@ Three milestones, 14 lessons. Each milestone is portfolio-ready on its own. Mile
 8. Hybrid search and reranking
 9. Write tools, permissions and human approval
 10. Evals with eval-ruby and rspec-agents
-11. Observability with OpenTelemetry and Langfuse, plus cost tracking
 
 **Milestone 3: advanced**
 
-12. Memory and context engineering
-13. Multi-agent orchestration (and when it is not worth it, measured with evals)
+11. Multi-agent orchestration (and when it is not worth it, measured with evals)
+12. Observability with OpenTelemetry and Langfuse, plus cost tracking
+13. Memory and context engineering
 14. Feedback loop and deployment
+
+Multi-agent orchestration comes straight after evals: it needs the routing, RAG and approval pieces to have something real to split, and the evals from lesson 10 to show whether several agents beat one. It shows up often in AI engineering job descriptions, so it comes before observability and memory.
 
 **Every lesson includes:** the concept in simple words, the build steps, what broke, proof (an eval result or trace), a Git tag (`lesson-01`, `lesson-02`, ...), a DEV.to post and a LinkedIn post.
 
@@ -259,18 +261,25 @@ The project choice is locked. New project plans from other tools are not conside
 - [ ] RubyLLM support for Ollama embeddings confirmed
 - [ ] Blog platform chosen (DEV.to suggested)
 
-## 12. Current step: Lesson 4
+## 12. Current step: Lesson 5
 
 - [x] Lesson 1: a normal Rails app with real and planted data, tagged `lesson-01`. Details: [lessons/01-data-model-and-import.md](lessons/01-data-model-and-import.md)
 - [x] Lesson 2: the first LLM call and structured output, tagged `lesson-02`. Details: [lessons/02-first-llm-call.md](lessons/02-first-llm-call.md)
 - [x] Lesson 3: tool calling with read tools, tagged `lesson-03`. Details: [lessons/03-read-tools.md](lessons/03-read-tools.md)
-- [ ] Lesson 4: the agent loop, written by hand with no framework (branch `lesson-04-agent-loop`)
-  - [x] Read Groq's tool-calling format in its docs, then send one raw request in the console: `messages`, `tools`, the `tool_calls` in the reply, and the `tool` message that answers it
-  - [x] `LlmClient`: one small class that posts the messages and tool definitions to Groq and returns the assistant message
-  - [x] Tool definitions for the loop, and a name to service map that runs the four existing services
-  - [x] `AgentLoop`: keeps the messages (the context), calls the model, runs any tool calls, appends the results, repeats until the model answers
-  - [x] Safety rails: a step limit with a stop reason, an unknown tool name, arguments that are not valid JSON
-  - [x] A trace of the run: each model request, each tool call and its result, and the stop reason
-  - [x] Console proof: the same question through `AgentLoop` and through `SupportAgent` makes the same tool calls
-  - [x] Specs: one recorded run (order 4242), the step limit and the unknown tool with a stubbed client
-  - [ ] Lesson page with a loop diagram, a FAQ entry on the agent loop, a gem-gap line in `~/.claude/IDEAS.md` (RubyLLM already covers this), tag `lesson-04`
+- [x] Lesson 4: the agent loop, written by hand with no framework, tagged `lesson-04`. Details: [lessons/04-agent-loop.md](lessons/04-agent-loop.md)
+- [ ] Lesson 5: MCP server and Claude connector (branch `lesson-05-mcp-server`)
+  - [x] Add the official `mcp` gem
+  - [x] One `MCP::Tool` wrapper per read tool in `app/mcp_tools/`, each calling the same service as the agent, with `tool_name` set so the names match the agent's (`get_order`, `get_customer`, `get_shipment`, `search_orders`)
+  - [x] Console proof: `MCP::Server#handle_json` answers `tools/list` and `tools/call`, rejects an unknown tool and validates arguments against the schema
+  - [x] `SupportMcpServer`: the tool allowlist and a stateless Streamable HTTP transport with JSON replies, mounted at `/mcp`, checked with curl
+  - [x] A tunnel (ngrok): its hostname in `PUBLIC_HOST`, allowed by Rails `config.hosts` and by the transport's `allowed_hosts`
+  - [x] MCP Inspector connected over the tunnel
+  - [x] A shared bearer token (`MCP_AUTH_TOKEN`) checked by the gem's `token_verifier`, required whenever a tunnel is set; claude.ai sends it through Sign-in method "API key". OAuth 2.1 comes with real users in lesson 9
+  - [x] Connect Claude as a custom connector: one-tool question (order 11695) and the lost-package chain (customer 74977, `search_orders` then `get_shipment`) answered correctly
+  - [x] Claude question 3: order 7 is invoiced and never shipped; Claude said so without inventing tracking details
+  - [x] `read_only_hint` annotations on the four tools, so Claude can run them without asking
+  - [x] All 16 connector test questions run, results in [lessons/05-claude-test-questions.md](lessons/05-claude-test-questions.md)
+  - [x] Specs: each MCP tool (found, not found), the token verifier, the server rules and one request through `/mcp` (34 examples)
+  - [x] Lesson page ([lessons/05-mcp-server.md](lessons/05-mcp-server.md)) with the request path and a "what broke" section, FAQ entries, README connect steps, gem-gap check
+  - [ ] Pull request merged and tag `lesson-05`
+  - Found by Claude, fixed on their own branches before lesson 6: planted scenario dates mix 2018 and 2026 and go stale (`fix-planted-scenario-dates`); prices have no currency, so Claude shows $ for R$ (`add-currency-to-order-prices`)

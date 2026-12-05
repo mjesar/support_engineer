@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">Two clients, one set of services</title>
+  <desc id="desc">Two clients use the same four Ruby services. Inside the Rails app, the support agent calls RubyLLM tools such as GetOrderTool directly, with no network in between. From outside, Claude on claude.ai sends POST /mcp with a bearer token through an ngrok tunnel. The MCP transport checks the host, the token and the arguments against the tool's schema, then an MCP tool such as GetOrderMcpTool runs. Both kinds of tool are thin wrappers with a name, a description and a schema, and both call the same services, GetOrder, GetCustomer, GetShipment and SearchOrders, which are the only place that decides what data is returned. The services read PostgreSQL.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="600" rx="16" fill="#0f172a"/>
+  <text x="40" y="48" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="26" font-weight="700" fill="#e2e8f0">Two clients, one set of services</text>
+  <text x="40" y="76" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#94a3b8">Our agent and Claude reach the same Ruby services through their own thin wrappers. Only Claude's path crosses the internet.</text>
+
+  <!-- Rails app boundary -->
+  <rect x="405" y="108" width="775" height="464" rx="14" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="425" y="134" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">Rails app, on the laptop</text>
+
+  <!-- Agent path (top row) -->
+  <rect x="425" y="150" width="200" height="100" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <text x="525" y="186" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" fill="#e2e8f0">Support agent</text>
+  <text x="525" y="212" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#e2e8f0">SupportAgent</text>
+  <text x="525" y="234" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">lessons 2 to 4</text>
+
+  <rect x="665" y="150" width="210" height="100" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <text x="770" y="186" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" fill="#e2e8f0">RubyLLM tools</text>
+  <text x="770" y="212" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#e2e8f0">GetOrderTool, ...</text>
+  <text x="770" y="234" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#94a3b8">app/tools/</text>
+
+  <line x1="625" y1="200" x2="663" y2="200" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Wrapper note between the rows -->
+  <text x="770" y="290" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">thin wrappers:</text>
+  <text x="770" y="310" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">name, description, schema</text>
+
+  <!-- Claude path (bottom row) -->
+  <rect x="30" y="340" width="165" height="120" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <text x="112" y="384" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" fill="#e2e8f0">Claude</text>
+  <text x="112" y="410" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">claude.ai, on</text>
+  <text x="112" y="430" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">Anthropic's servers</text>
+
+  <rect x="220" y="340" width="165" height="120" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <text x="302" y="384" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" fill="#e2e8f0">ngrok tunnel</text>
+  <text x="302" y="410" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#e2e8f0">*.ngrok-free.app</text>
+  <text x="302" y="430" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">public HTTPS</text>
+
+  <text x="207" y="498" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#e2e8f0">POST /mcp</text>
+  <text x="207" y="520" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#94a3b8">Authorization: Bearer &lt;token&gt;</text>
+
+  <rect x="425" y="340" width="200" height="120" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <text x="525" y="374" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" fill="#e2e8f0">/mcp transport</text>
+  <text x="445" y="402" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#e2e8f0">1. host is ours</text>
+  <text x="445" y="424" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#e2e8f0">2. bearer token matches</text>
+  <text x="445" y="446" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#e2e8f0">3. arguments fit the schema</text>
+
+  <rect x="665" y="340" width="210" height="120" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <text x="770" y="384" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" fill="#e2e8f0">MCP tools</text>
+  <text x="770" y="410" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#e2e8f0">GetOrderMcpTool, ...</text>
+  <text x="770" y="432" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="12" fill="#94a3b8">app/mcp_tools/</text>
+
+  <line x1="195" y1="400" x2="218" y2="400" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="385" y1="400" x2="423" y2="400" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="625" y1="400" x2="663" y2="400" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Services: where both paths meet -->
+  <rect x="915" y="232" width="245" height="132" rx="12" fill="#134e4a" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="1037" y="268" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" fill="#99f6e4">Services</text>
+  <text x="1037" y="294" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#e2e8f0">GetOrder  GetCustomer</text>
+  <text x="1037" y="314" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#e2e8f0">GetShipment  SearchOrders</text>
+  <text x="1037" y="344" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#99f6e4">the one place that picks the data</text>
+
+  <path d="M875,200 H895 V268 H913" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M875,400 H895 V328 H913" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Database -->
+  <rect x="955" y="440" width="165" height="90" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <text x="1037" y="478" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="700" fill="#e2e8f0">PostgreSQL</text>
+  <text x="1037" y="504" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">Olist + planted data</text>
+
+  <line x1="1037" y1="364" x2="1037" y2="438" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

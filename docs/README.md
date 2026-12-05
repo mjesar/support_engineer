@@ -12,6 +12,8 @@ lesson pages in order.
 | [lessons/02-first-llm-call.md](lessons/02-first-llm-call.md) | Lesson 2: Groq through RubyLLM 2.x, the agent and its prompt, testing with recorded calls. |
 | [lessons/03-read-tools.md](lessons/03-read-tools.md) | Lesson 3: four read tools, how data reaches the agent (diagram), design decisions, what broke. |
 | [lessons/04-agent-loop.md](lessons/04-agent-loop.md) | Lesson 4: the agent loop written by hand (diagram), safety rails, a trace, and a comparison with RubyLLM. |
+| [lessons/05-mcp-server.md](lessons/05-mcp-server.md) | Lesson 5: the same tools served over MCP, how a request travels, the token check, and Claude's test results. |
+| [lessons/05-claude-test-questions.md](lessons/05-claude-test-questions.md) | Lesson 5: 16 questions for the Claude connector, the answers the data supports, and what they exposed. |
 
 ## Conventions
 

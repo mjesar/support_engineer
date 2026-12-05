@@ -209,3 +209,117 @@ streaming, retries, structured output and several providers, none of which are w
 The lesson ends with a check: the same question goes through `AgentLoop` and through `SupportAgent`
 (RubyLLM), and both should make the same tool calls. If they do, the framework is doing what the
 hand-written loop does.
+
+## Does the Claude connector (MCP) need RAG or text-to-SQL?
+
+No. MCP is only the plug between Claude and our tools. It does not decide how a tool finds its data.
+
+What sits behind each tool is a separate choice:
+
+| Approach | What it is | In this project |
+| --- | --- | --- |
+| Plain tools | A fixed Ruby class runs a fixed query (`Order.find_by(id:)`) and returns a few named fields | Lessons 3 to 5: `GetOrder`, `GetCustomer`, `GetShipment`, `SearchOrders` |
+| RAG | Search policy text by meaning (chunks, embeddings, pgvector) and return the best passages | Lesson 6: a `PolicySearch` tool. Once it exists, it can get an MCP wrapper like any other tool |
+| Text-to-SQL | The model writes the SQL itself | Not used on purpose |
+
+Why no text-to-SQL: the model could read any table or column (emails, addresses), write a slow or wrong
+query, or in a write-enabled setup change data. With fixed tools, we choose exactly what the model can
+see and do. The `GetOrder` service returns named fields only for this reason.
+
+So for Lesson 5 the connector needs no RAG and no SQL generation. It exposes the same four tools. When
+RAG arrives in Lesson 6, it is just one more tool behind the same plug.
+
+## What is the difference between a stateless and a stateful MCP transport?
+
+It is about whether the server remembers a client between requests.
+
+- **Stateful (the default):** the first request (`initialize`) creates a session. The server returns a
+  session id, the client sends it with every later request, and the server keeps the session in memory.
+  A session lets the server send messages to the client on its own, for example progress updates or a
+  question back to the user in the middle of a tool call.
+- **Stateless:** no session. Every request carries everything it needs and is answered on its own.
+
+An analogy: a stateful server is a waiter who remembers your table; a stateless one is a counter where
+every order is a new ticket.
+
+This project uses stateless mode, because its read tools need nothing remembered between calls, and
+because sessions kept in memory break in two common situations. Puma usually runs several worker
+processes, so a session created in one is unknown in the next. And in development, a restart or reload
+empties memory. Stateless mode avoids both with one setting:
+
+```ruby
+MCP::Server::Transports::StreamableHTTPTransport.new(server, stateless: true, enable_json_response: true)
+```
+
+`enable_json_response: true` is a separate choice: the reply is one JSON body instead of a server-sent
+event stream. A stream helps for long tool calls that report progress; ours take milliseconds.
+
+Switch to stateful when the server needs to talk to the client on its own, and then keep sessions
+somewhere all processes can see.
+
+## Why does the MCP server use a shared token instead of OAuth?
+
+The MCP specification's answer for remote servers is OAuth 2.1. The server publishes where its
+authorization server is (`/.well-known/oauth-protected-resource`), the user signs in there in a
+browser, and the client gets a short-lived token for that user. claude.ai, Claude Desktop, Claude Code
+and MCP Inspector all support it.
+
+| | Shared token (this project now) | OAuth 2.1 |
+| --- | --- | --- |
+| Who is calling | "someone with the key" | a specific user |
+| Expiry | never; rotated by hand | short-lived, refreshed automatically |
+| Revoke one caller | change the key for everyone | revoke that user's access |
+| Needs | one environment variable | an authorization server and users who can sign in |
+
+OAuth needs users, and this app has none until lesson 9 (the approval screen). Until then, a shared
+token is honest protection for a personal development server: claude.ai sends it as
+`Authorization: Bearer <token>` (Sign-in method "API key"), and the `mcp` gem checks it through
+`token_verifier:` before any tool runs. The same `token_verifier:` hook accepts an OAuth verifier
+later (the gem ships `JWTVerifier` and `IntrospectionVerifier`), so the switch does not change the
+transport setup.
+
+The server also refuses to start when a tunnel is set without a token, so it can never be on the
+internet unprotected by accident.
+
+## How does Claude decide which of our tools to call?
+
+Claude never sees our Ruby code. When it connects, it asks `tools/list` and gets three things per tool:
+the **name**, the **description** and the **input schema**. Everything it knows about a tool comes from
+that text.
+
+So the description is both an instruction and documentation:
+
+- It says what comes back ("name, city and state"), so Claude does not expect an email address.
+- It says what does not come back and where to go instead ("use search_orders to list a customer's
+  orders").
+- It corrects a misleading name ("takes the order id, not a shipment id").
+- It suggests a workflow ("use it when the customer does not know their order id, then call
+  get_order").
+
+In this project's Claude test, nobody told Claude to search a customer's orders before checking a
+shipment. The `search_orders` description suggested it, and Claude chained `search_orders`, `get_order`
+and `get_shipment` on its own.
+
+When Claude picks the wrong tool or sends odd arguments, the fix usually belongs in the description, not
+in the code. The schema matters too: the `mcp` gem rejects arguments that do not match it before our
+code runs.
+
+## What are MCP tool annotations, and do they make a tool safe?
+
+Annotations are hints a tool gives the client about its risk:
+
+| Annotation | Meaning |
+| --- | --- |
+| `read_only_hint` | the tool changes nothing |
+| `destructive_hint` | it may delete or overwrite data (only meaningful when it is not read-only) |
+| `idempotent_hint` | calling it twice has the same effect as once, so a retry is safe |
+| `open_world_hint` | it reaches outside systems, such as the web or email |
+
+Clients use them to decide what to show and when to ask the user. claude.ai, for example, groups
+read-only tools together. If a tool declares nothing, the `mcp` gem assumes the worst: destructive, not
+idempotent, open world.
+
+They do **not** make anything safe. A server can lie, and a client can ignore them, so the specification
+tells clients not to trust annotations from servers they do not trust. Safety has to be enforced on the
+server: here, only read tools are in the `TOOLS` allowlist, and the write tools in lesson 9 will need an
+approval checked in Ruby, whatever the client does.
