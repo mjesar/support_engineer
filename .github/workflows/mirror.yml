@@ -11,6 +11,9 @@ concurrency:
 
 jobs:
   mirror:
+    # Dependabot runs get no access to repository secrets, so the GitLab key is empty and the push
+    # would always fail. Its branches still reach GitLab with the next push from anyone else.
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
 
     steps:
