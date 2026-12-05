@@ -209,3 +209,22 @@ streaming, retries, structured output and several providers, none of which are w
 The lesson ends with a check: the same question goes through `AgentLoop` and through `SupportAgent`
 (RubyLLM), and both should make the same tool calls. If they do, the framework is doing what the
 hand-written loop does.
+
+## Does the Claude connector (MCP) need RAG or text-to-SQL?
+
+No. MCP is only the plug between Claude and our tools. It does not decide how a tool finds its data.
+
+What sits behind each tool is a separate choice:
+
+| Approach | What it is | In this project |
+| --- | --- | --- |
+| Plain tools | A fixed Ruby class runs a fixed query (`Order.find_by(id:)`) and returns a few named fields | Lessons 3 to 5: `GetOrder`, `GetCustomer`, `GetShipment`, `SearchOrders` |
+| RAG | Search policy text by meaning (chunks, embeddings, pgvector) and return the best passages | Lesson 6: a `PolicySearch` tool. Once it exists, it can get an MCP wrapper like any other tool |
+| Text-to-SQL | The model writes the SQL itself | Not used on purpose |
+
+Why no text-to-SQL: the model could read any table or column (emails, addresses), write a slow or wrong
+query, or in a write-enabled setup change data. With fixed tools, we choose exactly what the model can
+see and do. The `GetOrder` service returns named fields only for this reason.
+
+So for Lesson 5 the connector needs no RAG and no SQL generation. It exposes the same four tools. When
+RAG arrives in Lesson 6, it is just one more tool behind the same plug.
