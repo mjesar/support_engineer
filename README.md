@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/status-learning%20project-f59e0b" alt="Status: learning project">
 </p>
 
-> **Status:** Lessons 1 to 4 of 14 are done: real and planted data, the first LLM call, four read tools the model chooses between, and the agent loop written by hand. Lesson 5 (an MCP server over the same tools) is next. This is a learning project, built step by step, not a finished product. The plan below describes where it is going, not what works today.
+> **Status:** Lessons 1 to 5 of 14 are done: real and planted data, the first LLM call, four read tools the model chooses between, the agent loop written by hand, and an MCP server that lets Claude use the same tools. Lesson 6 (RAG over policy documents) is next. This is a learning project, built step by step, not a finished product. The plan below describes where it is going, not what works today.
 
 ## The problem
 
@@ -103,10 +103,24 @@ duplicate charge: order 5
 3. Check that everything works:
 
 ```bash
-bundle exec rspec    # 58 examples, 0 failures
+bundle exec rspec    # 99 examples, 0 failures
 ```
 
-For a quick try, `LIMIT=200 bin/rails data:import_olist` loads only 200 customers and their orders in under a minute. There is no chat or web screen yet, so there is nothing to open in a browser. The agent runs from the Rails console (lessons 2 and 3).
+For a quick try, `LIMIT=200 bin/rails data:import_olist` loads only 200 customers and their orders in under a minute. There is no chat or web screen yet, so there is nothing to open in a browser. The agent runs from the Rails console (lessons 2 and 3), and Claude can use the tools through MCP (below).
+
+### Connect Claude (MCP)
+
+The four read tools are also served over MCP at `/mcp` (lesson 5), so Claude can answer support questions with this data.
+
+- **Locally:** `bin/rails s`, then check it with `curl` or [MCP Inspector](https://github.com/modelcontextprotocol/inspector) at `http://localhost:3000/mcp` (Streamable HTTP). Without a tunnel and without a token, no sign-in is needed.
+- **From claude.ai:** Claude connects from Anthropic's servers, so `localhost` does not work. Start a tunnel (`ngrok http 3000`), then set two variables in `.env` and restart the server:
+
+```bash
+PUBLIC_HOST=your-subdomain.ngrok-free.app   # the tunnel's hostname, without https://
+MCP_AUTH_TOKEN=...                          # generate with: openssl rand -hex 64
+```
+
+In claude.ai, add a custom connector with the URL `https://your-subdomain.ngrok-free.app/mcp`, Sign-in method **API key**, the token as the key, and **Send as: Authorization: Bearer**. The server refuses to start with a tunnel and no token, so it is never on the internet unprotected. Questions to try, with the expected answers: [docs/lessons/05-claude-test-questions.md](docs/lessons/05-claude-test-questions.md).
 
 ## Tech stack
 
@@ -130,8 +144,8 @@ Three milestones, 14 lessons. Each lesson changes the same application and gets 
 1. A normal Rails app with real and planted data (no AI yet) **(done)**
 2. First LLM call and structured output **(done)**
 3. Tool calling with read tools **(done)**
-4. The agent loop, written by hand
-5. MCP server and Claude connector
+4. The agent loop, written by hand **(done)**
+5. MCP server and Claude connector **(done)**
 6. RAG over policy documents
 
 **Milestone 2: quality and safety**
@@ -193,5 +207,6 @@ This is a learning project about building a reliable AI agent, not a complete su
 - Lesson 2, the first LLM call: [docs/lessons/02-first-llm-call.md](docs/lessons/02-first-llm-call.md)
 - Lesson 3, tool calling with read tools: [docs/lessons/03-read-tools.md](docs/lessons/03-read-tools.md)
 - Lesson 4, the agent loop written by hand: [docs/lessons/04-agent-loop.md](docs/lessons/04-agent-loop.md)
+- Lesson 5, an MCP server and Claude as a client: [docs/lessons/05-mcp-server.md](docs/lessons/05-mcp-server.md)
 - Index of all documentation: [docs/README.md](docs/README.md)
 - Where the code lives: this GitHub repo is the source of truth, and pull requests and issues are here. A read-only mirror is kept on [GitLab](https://gitlab.com/mjesar/support_engineer).

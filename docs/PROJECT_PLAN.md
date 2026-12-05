@@ -279,6 +279,7 @@ The project choice is locked. New project plans from other tools are not conside
   - [x] Claude question 3: order 7 is invoiced and never shipped; Claude said so without inventing tracking details
   - [x] `read_only_hint` annotations on the four tools, so Claude can run them without asking
   - [x] All 16 connector test questions run, results in [lessons/05-claude-test-questions.md](lessons/05-claude-test-questions.md)
-  - [ ] Specs: each MCP tool (found, not found), the token verifier, and one request through `/mcp` (401 without a token, 200 with one)
-  - [ ] Lesson page with a diagram (Claude, tunnel, host check, transport and token check, server, tool, service) and a "what broke" section, FAQ entries, README connect steps, gem-gap check, tag `lesson-05`
+  - [x] Specs: each MCP tool (found, not found), the token verifier, the server rules and one request through `/mcp` (34 examples)
+  - [x] Lesson page ([lessons/05-mcp-server.md](lessons/05-mcp-server.md)) with the request path and a "what broke" section, FAQ entries, README connect steps, gem-gap check
+  - [ ] Pull request merged and tag `lesson-05`
   - Found by Claude, fixed on their own branches before lesson 6: planted scenario dates mix 2018 and 2026 and go stale (`fix-planted-scenario-dates`); prices have no currency, so Claude shows $ for R$ (`add-currency-to-order-prices`)
