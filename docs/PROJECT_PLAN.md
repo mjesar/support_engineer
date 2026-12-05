@@ -191,13 +191,15 @@ Three milestones, 14 lessons. Each milestone is portfolio-ready on its own. Mile
 8. Hybrid search and reranking
 9. Write tools, permissions and human approval
 10. Evals with eval-ruby and rspec-agents
-11. Observability with OpenTelemetry and Langfuse, plus cost tracking
 
 **Milestone 3: advanced**
 
-12. Memory and context engineering
-13. Multi-agent orchestration (and when it is not worth it, measured with evals)
+11. Multi-agent orchestration (and when it is not worth it, measured with evals)
+12. Observability with OpenTelemetry and Langfuse, plus cost tracking
+13. Memory and context engineering
 14. Feedback loop and deployment
+
+Multi-agent orchestration comes straight after evals: it needs the routing, RAG and approval pieces to have something real to split, and the evals from lesson 10 to show whether several agents beat one. It shows up often in AI engineering job descriptions, so it comes before observability and memory.
 
 **Every lesson includes:** the concept in simple words, the build steps, what broke, proof (an eval result or trace), a Git tag (`lesson-01`, `lesson-02`, ...), a DEV.to post and a LinkedIn post.
 

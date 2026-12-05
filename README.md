@@ -140,12 +140,12 @@ Three milestones, 14 lessons. Each lesson changes the same application and gets 
 8. Hybrid search and reranking
 9. Write tools, permissions and human approval
 10. Evals
-11. Observability and cost tracking
 
 **Milestone 3: advanced**
 
-12. Memory and context engineering
-13. Multi-agent orchestration
+11. Multi-agent orchestration
+12. Observability and cost tracking
+13. Memory and context engineering
 14. Feedback loop and deployment
 
 ## Data
