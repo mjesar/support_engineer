@@ -65,7 +65,7 @@ Tools are plain Ruby classes. The agent and the MCP server only wrap them, so th
 
 ## Quick start
 
-About five minutes, three of them the import. You need Ruby 4.0.7, PostgreSQL and a free Kaggle account.
+About five minutes, three of them the import. You need Ruby 4.0.10, PostgreSQL and a free Kaggle account.
 
 1. Download the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and unzip it into `data/olist/`. The importer reads six of its files: customers, products, orders, order items, order payments and the category translation file. The files are not in the repo because of the dataset license.
 2. Set up the app, load the data and plant the test scenarios:
