@@ -13,6 +13,9 @@
 </p>
 
 > **Status:** Lessons 1 to 5 of 14 are done: real and planted data, the first LLM call, four read tools the model chooses between, the agent loop written by hand, and an MCP server that lets Claude use the same tools. Lesson 6 (RAG over policy documents) is next. This is a learning project, built step by step, not a finished product. The plan below describes where it is going, not what works today.
+<p align="center">Project page: <a href="https://mjesar.github.io/projects/support_engineer/">mjesar.github.io/projects/support_engineer</a> · Built by <a href="https://mjesar.github.io/">Mohammad Ali Jesar</a></p>
+
+> **Status:** Lessons 1 to 4 of 14 are done: real and planted data, the first LLM call, four read tools the model chooses between, and the agent loop written by hand. Lesson 5 (an MCP server over the same tools) is next. This is a learning project, built step by step, not a finished product. The plan below describes where it is going, not what works today.
 
 ## The problem
 
