@@ -277,7 +277,8 @@ The project choice is locked. New project plans from other tools are not conside
   - [x] A shared bearer token (`MCP_AUTH_TOKEN`) checked by the gem's `token_verifier`, required whenever a tunnel is set; claude.ai sends it through Sign-in method "API key". OAuth 2.1 comes with real users in lesson 9
   - [x] Connect Claude as a custom connector: one-tool question (order 11695) and the lost-package chain (customer 74977, `search_orders` then `get_shipment`) answered correctly
   - [x] Claude question 3: order 7 is invoiced and never shipped; Claude said so without inventing tracking details
-  - [ ] `read_only_hint` annotations on the four tools, so Claude can run them without asking
+  - [x] `read_only_hint` annotations on the four tools, so Claude can run them without asking
+  - [x] All 16 connector test questions run, results in [lessons/05-claude-test-questions.md](lessons/05-claude-test-questions.md)
   - [ ] Specs: each MCP tool (found, not found), the token verifier, and one request through `/mcp` (401 without a token, 200 with one)
   - [ ] Lesson page with a diagram (Claude, tunnel, host check, transport and token check, server, tool, service) and a "what broke" section, FAQ entries, README connect steps, gem-gap check, tag `lesson-05`
   - Found by Claude, fixed on their own branches before lesson 6: planted scenario dates mix 2018 and 2026 and go stale (`fix-planted-scenario-dates`); prices have no currency, so Claude shows $ for R$ (`add-currency-to-order-prices`)
