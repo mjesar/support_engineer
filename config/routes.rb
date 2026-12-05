@@ -5,9 +5,12 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
+  # MCP endpoint for Claude and MCP Inspector (same tools as the agent).
+  mount SupportMcpServer.rack_app => "/mcp"
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
+  mount SupportMcpServer.rack_app => "/mcp"
 
   # Defines the root path route ("/")
   # root "posts#index"
