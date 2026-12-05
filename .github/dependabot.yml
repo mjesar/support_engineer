@@ -1,12 +1,21 @@
 version: 2
+# Grouped so the weekly updates arrive as one pull request per ecosystem instead of one per gem.
+# Major gem versions stay outside the group: each gets its own pull request, because it can break things.
 updates:
 - package-ecosystem: bundler
   directory: "/"
   schedule:
     interval: weekly
   open-pull-requests-limit: 10
+  groups:
+    gems:
+      patterns: ["*"]
+      update-types: ["minor", "patch"]
 - package-ecosystem: github-actions
   directory: "/"
   schedule:
     interval: weekly
   open-pull-requests-limit: 10
+  groups:
+    actions:
+      patterns: ["*"]
