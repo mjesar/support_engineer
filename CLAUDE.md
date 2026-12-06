@@ -40,6 +40,9 @@ opening the repo should understand it in minutes. In practice:
 - **Docs stay current.** Update the README and `docs/` as structure changes, and keep each
   directory's purpose obvious.
 - **Tidy before you commit.** Run `bin/rubocop` and keep it clean.
+- **Diagrams share one colour rule.** Slate by default, teal for the one part being explained,
+  amber only for human approval; a `<details>` text version under each. Planted order 2 is the
+  running example. Details in `docs/README.md` (Conventions).
 
 ### Intended layout (proposal, adjust as lessons land)
 

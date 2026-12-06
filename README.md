@@ -197,6 +197,18 @@ Six tables hold the customers, orders, payments and shipments the agent will inv
   <img src="assets/readme/data-model.svg" alt="Diagram of the six database tables and how they relate: a customer places many orders, an order contains many order items that each point at a product, an order is paid by many payments and shipped as at most one shipment." width="100%">
 </p>
 
+<details>
+<summary>Text version of the diagram</summary>
+
+- A **customer** places many **orders** (one customer, zero or more orders).
+- An **order** contains one or more **order items**. Each item points at one **product**, so `order_items` is the join table between orders and products (many to many).
+- An order has zero or more **payments**. More than one is normal (a voucher plus a card).
+- An order has zero or one **shipment**, enforced by a unique index on `shipments.order_id`.
+
+`orders` is highlighted because every other table hangs off it, and every support case starts from an order.
+
+</details>
+
 **Click a table to open its model:**
 
 <p align="center">

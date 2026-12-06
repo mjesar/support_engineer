@@ -38,9 +38,9 @@ Data moves left to right through five layers:
 5. **Support agent** (`app/agents`): `SupportAgent` and the model. It has an allowlist of the four
    tools, decides which one to call, and writes the answer.
 
-A customer question travels the other way: "Where is my order 4242?" leads the model to choose
-`get_order(order_id: 4242)`, which runs `GetOrderTool`, then `GetOrder.call(4242)`, then
-`Order.includes(...).find_by(id: 4242)` on PostgreSQL. The Hash goes back up the same path and
+A customer question travels the other way: "Where is my order 2?" leads the model to choose
+`get_order(order_id: 2)`, which runs `GetOrderTool`, then `GetOrder.call(2)`, then
+`Order.includes(...).find_by(id: 2)` on PostgreSQL. The Hash goes back up the same path and
 RubyLLM sends it to the model as JSON text.
 
 </details>
