@@ -131,7 +131,7 @@ Real public data makes the app believable; planted scenarios give every eval a k
 
 **Planted scenarios (first set):**
 
-- Delayed shipment: shipped 12+ days ago, no delivery
+- Delayed shipment: shipped 12+ days ago, past its estimated delivery date, no delivery
 - Lost package: carrier status "exception"
 - Return window closed: delivered 40 days ago, policy allows 30
 - Final sale item: cannot be returned
