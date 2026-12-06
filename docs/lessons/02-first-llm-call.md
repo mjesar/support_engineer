@@ -54,9 +54,14 @@ class Triage < Schematist::Schema
   string :summary
 end
 
-reply = SupportAgent.new.chat.with_schema(Triage).ask("Where is my package? It was due last week.")
+chat = RubyLLM.chat(model: "openai/gpt-oss-120b", provider: :openai, assume_model_exists: true)
+reply = chat.with_schema(Triage).ask("Where is my package? It was due last week.")
 reply.parsed  # => {"intent" => "order_status", "summary" => "User is inquiring about ..."}
 ```
+
+In lesson 2 this ran on `SupportAgent.new.chat`. Since lesson 3 gave `SupportAgent` tools, that fails:
+Groq answers "json mode cannot be combined with tool/function calling" (checked on ruby_llm 2.1.0 and
+2.2.3). A schema needs a chat without tools, which is also why the router in lesson 7 gets its own chat.
 
 `reply.parsed` only works on a reply that came from a schema. On a plain reply it raises
 `JSON::ParserError`, because it tries to read the text as JSON.

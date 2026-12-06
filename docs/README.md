@@ -22,3 +22,9 @@ lesson pages in order.
 - **Facts only.** Numbers in these pages come from a real run. If something has not been run yet,
   the page says "expected".
 - **The code is the source of truth.** If a page and the code disagree, fix the page.
+- **One colour rule for every diagram.** Slate for everything by default, teal for the one part the
+  diagram explains, amber only for "a human approves". So the same colour means the same thing in
+  every picture, and each picture has one place to look. Every diagram also gets a text version
+  underneath, in a `<details>` block.
+- **One running example.** Planted order 2 (the lost package) is the case the README, the plan and
+  the diagrams follow. Recorded runs keep the order they really used.
