@@ -20,9 +20,11 @@
 
 Most AI support demos are chatbots that sound confident and guess. A real support case needs more than a fluent answer:
 
-> "My order #1042 has not arrived and it has been two weeks. If it is lost, please send a replacement."
+> "My order #2 has not arrived and it has been three weeks. If it is lost, please send a replacement."
 
 To answer this correctly, a system has to look up the order, check the shipment, find the lost-package rule in the shipping policy, decide whether a replacement is allowed, and get a person to approve it before anything is changed. Then it has to cite where each fact came from.
+
+Order 2 is real in this repo's data: the planted lost package, shipped with Jadlog, stuck at the Sao Paulo sorting center with a carrier exception. The same case runs through the diagram below, the Claude test questions and the planned evals.
 
 This project builds that system, and measures whether it gets it right.
 

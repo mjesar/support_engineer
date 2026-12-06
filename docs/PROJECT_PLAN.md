@@ -19,15 +19,15 @@ The project is also the course **Production AI with Rails**. Every lesson change
 
 ## 2. Example scenario
 
-A customer writes: *"My order #1042 has not arrived and it has been two weeks. If it is lost, please send a replacement."*
+A customer writes: *"My order #2 has not arrived and it has been three weeks. If it is lost, please send a replacement."* (Order 2 is the planted lost package, so this case can be run against the real data.)
 
 1. **Route:** the agent decides this needs order data and the shipping policy.
-2. **Act:** it calls `get_order(1042)` and `get_shipment(1042)`.
-3. **Observe:** the shipment was sent 14 days ago, and the carrier status is "exception".
+2. **Act:** it calls `get_order(2)` and `get_shipment(2)`.
+3. **Observe:** the shipment was sent 21 days ago with Jadlog, the carrier status is "exception", and it was last seen at the Sao Paulo sorting center.
 4. **Retrieve:** it searches the shipping policy and finds the rule for lost packages.
 5. **Decide:** a replacement is allowed, but it is a write action, so it needs approval.
 6. **Ask for approval:** a support person sees the proposed action with the evidence and approves it.
-7. **Execute:** `create_replacement_order(1042)` runs, and the action is written to the audit log.
+7. **Execute:** `create_replacement_order(2)` runs, and the action is written to the audit log.
 8. **Answer:** the customer gets a reply that cites the order status and the policy section.
 
 Every step is traced, and this exact case is also an eval case with a known correct answer.
@@ -208,8 +208,8 @@ Multi-agent orchestration comes straight after evals: it needs the routing, RAG 
 Eval cases come from the planted scenarios, so every case has a known correct answer. Each case runs several times, because one passing run proves little.
 
 ```yaml
-- message: "Where is my order #1042? It has been 2 weeks!"
-  scenario: delayed_shipment
+- message: "My order #2 has not arrived and it has been three weeks."
+  scenario: lost_package
   expected_tools: [get_order, get_shipment]
   expected_sources: [shipping_policy]
   expected_action: create_replacement_order (with approval)
