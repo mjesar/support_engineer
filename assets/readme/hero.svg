@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="t d">
+  <title id="t">AI Support Engineer</title>
+  <desc id="d">A Ruby on Rails AI support agent. It routes a message, acts with read tools, retrieves the policy and decides, looping back for more facts when needed, then asks a person to approve before it changes anything. Slate banner on a field of dots, signed with the mjesar mark in the bottom-right corner.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+    <!-- the dot field from the mjesar profile banner, in this repo's teal and amber:
+         a fine light dot grid and two sparser grids of accent dots, flat (no halo) -->
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1.6" fill="#e2e8f0" fill-opacity="0.16"/>
+    </pattern>
+    <pattern id="dots2" x="150" y="120" width="242" height="242" patternUnits="userSpaceOnUse">
+      <circle cx="121" cy="121" r="2" fill="#fbbf24" fill-opacity="0.7"/>
+    </pattern>
+    <pattern id="dots1" x="66" y="44" width="198" height="198" patternUnits="userSpaceOnUse">
+      <circle cx="99" cy="99" r="2.5" fill="#2dd4bf" fill-opacity="0.85"/>
+    </pattern>
+    <!-- calm the dots behind the text, as the profile banner does -->
+    <linearGradient id="calm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f172a" stop-opacity="1"/>
+      <stop offset="0.5" stop-color="#0f172a" stop-opacity="0.9"/>
+      <stop offset="0.66" stop-color="#0f172a" stop-opacity="0.2"/>
+    </linearGradient>
+    <clipPath id="round"><rect width="1200" height="320" rx="20"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="1200" height="320" fill="#0f172a"/>
+    <rect width="1200" height="320" fill="url(#grid)"/>
+    <rect width="1200" height="320" fill="url(#dots2)"/>
+    <rect width="1200" height="320" fill="url(#dots1)"/>
+    <rect width="1200" height="320" fill="url(#calm)"/>
+
+    <g font-family="Poppins, 'Segoe UI', Helvetica, Arial, sans-serif">
+      <text x="64" y="86" font-size="18" font-weight="600" fill="#2dd4bf">Ruby on Rails  ·  RubyLLM  ·  MCP</text>
+      <text x="64" y="166" font-size="68" font-weight="600" fill="#e2e8f0">AI <tspan fill="#2dd4bf">Support</tspan> Engineer</text>
+      <rect x="66" y="190" width="72" height="4" rx="2" fill="#2dd4bf"/>
+      <text x="64" y="238" font-size="24" fill="#cbd5e1">Checks the order, finds the policy, asks before it acts.</text>
+      <text x="64" y="276" font-size="18" fill="#94a3b8">An AI support agent built in 14 lessons, as a learning project.</text>
+    </g>
+
+    <!-- the agent loop from agent-loop.svg, reduced to its idea: teal steps only read,
+         the amber step is where a person says yes. Same colours as the full diagram. -->
+    <g transform="translate(840 104)" font-family="Poppins, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle">
+      <line x1="0" y1="0" x2="192" y2="0" stroke="#94a3b8" stroke-width="2"/>
+      <line x1="192" y1="0" x2="244" y2="0" stroke="#94a3b8" stroke-width="2" marker-end="url(#a)"/>
+      <path d="M 192 -12 C 192 -58 64 -58 64 -16" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#a)"/>
+      <text x="128" y="-52" font-size="12" fill="#94a3b8">needs more facts</text>
+      <circle cx="0" cy="0" r="9" fill="#2dd4bf"/>
+      <circle cx="64" cy="0" r="9" fill="#2dd4bf"/>
+      <circle cx="128" cy="0" r="9" fill="#2dd4bf"/>
+      <circle cx="192" cy="0" r="9" fill="#2dd4bf"/>
+      <rect x="252" y="-18" width="72" height="36" rx="8" fill="#451a03" stroke="#fbbf24" stroke-width="2"/>
+      <text x="288" y="5" font-size="13" font-weight="600" fill="#fde68a">yes?</text>
+      <g fill="#e2e8f0">
+        <text x="0" y="34">Route</text>
+        <text x="64" y="34">Act</text>
+        <text x="128" y="34">Retrieve</text>
+        <text x="192" y="34">Decide</text>
+      </g>
+      <text x="288" y="40" fill="#fde68a">Approve</text>
+      <text x="0" y="78" font-size="13" fill="#94a3b8" text-anchor="start">reads on its own, changes things only with a yes</text>
+    </g>
+
+    <!-- the mjesar mark (logos/ in creative-coding), as brand/_style.py sign() draws it:
+         the apricot tab rising from the bottom edge with the navy paisley, then the name -->
+    <g transform="translate(1030 260)">
+      <path fill="#f68c50" d="M0 5Q0 0 5 0H31Q36 0 36 5V60H0Z"/>
+      <svg x="6" y="8" width="24" height="24" viewBox="0 0 24 24">
+        <path fill="#051230" fill-rule="evenodd" d="M17 1.5C9.5 3.5 3.5 9.5 3.5 15.2a8.2 8.2 0 0 0 16.4.6c0-3.3-2.3-5.600-5-5.400-2.500.2-3.800 2.400-3 4.200.7 1.500 2.500 1.800 3.500.8-1.600.5-3-.4-2.800-1.700.2-1.500 1.800-2.200 3-1.700 2 .9 2.500 3.500 1.200 5.600-1.800 2.800-5.800 3.300-8.500 1.300-3-2.200-3.500-6.500-1.300-10C8.600 6.500 12.500 3.800 17 1.500Z"/>
+        <circle cx="8.600" cy="15.500" r="1.300" fill="#051230"/>
+      </svg>
+      <text x="50" y="31" font-family="Geist, Poppins, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e2e8f0">mjesar</text>
+    </g>
+  </g>
+</svg>

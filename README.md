@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="assets/readme/banner.svg" alt="AI Support Engineer: a production-style AI agent in Ruby on Rails that investigates orders, searches company policies and asks a human before it acts" width="100%">
+  <img src="assets/readme/hero.svg" alt="AI Support Engineer: an AI support agent in Ruby on Rails, with RubyLLM and MCP, that investigates orders, searches company policies and asks a human before it acts" width="100%">
 </h1>
 
 <p align="center"><strong>A support agent that investigates customer problems, searches company policies, checks real order data, and takes safe actions only with human approval.</strong></p>
@@ -12,10 +12,9 @@
   <img src="https://img.shields.io/badge/status-learning%20project-f59e0b" alt="Status: learning project">
 </p>
 
-> **Status:** Lessons 1 to 5 of 14 are done: real and planted data, the first LLM call, four read tools the model chooses between, the agent loop written by hand, and an MCP server that lets Claude use the same tools. Lesson 6 (RAG over policy documents) is next. This is a learning project, built step by step, not a finished product. The plan below describes where it is going, not what works today.
 <p align="center">Project page: <a href="https://mjesar.github.io/projects/support_engineer/">mjesar.github.io/projects/support_engineer</a> · Built by <a href="https://mjesar.github.io/">Mohammad Ali Jesar</a></p>
 
-> **Status:** Lessons 1 to 4 of 14 are done: real and planted data, the first LLM call, four read tools the model chooses between, and the agent loop written by hand. Lesson 5 (an MCP server over the same tools) is next. This is a learning project, built step by step, not a finished product. The plan below describes where it is going, not what works today.
+> **Status:** Lessons 1 to 5 of 14 are done: real and planted data, the first LLM call, four read tools the model chooses between, the agent loop written by hand, and an MCP server that lets Claude use the same tools. Lesson 6 (RAG over policy documents) is next. This is a learning project, built step by step, not a finished product. The plan below describes where it is going, not what works today.
 
 ## The problem
 
@@ -56,12 +55,25 @@ Every step is traced, and each scenario is also an eval case with a known correc
 
 Tools are plain Ruby classes. The agent and the MCP server only wrap them, so the same tools work from the chat, the approval screen and Claude.
 
-| Tool | Type | Rule |
+| Tool | Type | Rule | Built |
+| --- | --- | --- | --- |
+| `get_order`, `get_shipment`, `get_customer`, `search_orders` | Read | Automatic | Yes (lesson 3) |
+| `search_policies` | Read | Automatic | Lesson 6 |
+| `update_address` | Write, low risk | Automatic after a policy check | Lesson 9 |
+| `create_return`, `create_replacement_order` | Write, high risk | Human approval | Lesson 9 |
+| `issue_refund`, `cancel_order` | Write, high risk | Human approval and confirmation | Lesson 9 |
+
+## What works today
+
+The four read tools answer real questions, from the agent in the Rails console and from Claude through MCP. On 2026-12-05, 16 test questions went to Claude through the connector, each with the answer the data supports written down first:
+
+| Kind of question | Example | Result |
 | --- | --- | --- |
-| `get_order`, `get_shipment`, `get_customer`, `search_orders`, `search_policies` | Read | Automatic |
-| `update_address` | Write, low risk | Automatic after a policy check |
-| `create_return`, `create_replacement_order` | Write, high risk | Human approval |
-| `issue_refund`, `cancel_order` | Write, high risk | Human approval and confirmation |
+| One tool | "Who is customer 1?" | Correct, from `get_customer` |
+| Chained tools | "Customer 74977 says their package never arrived." | `search_orders`, then `get_shipment`: the planted lost package, stuck at the Sao Paulo sorting center |
+| Boundaries | "Was order 92433 charged twice?" | Claude says it cannot check, because no tool exposes payments |
+
+14 of 16 passed cleanly. The other two passed with a catch that exposed a real problem (older orders hidden behind the 10 newest, and planted dates drifting); both are written up in [the question list](docs/lessons/05-claude-test-questions.md), and the dates are fixed. These are hand-checked runs, not measured evals.
 
 ## Quick start
 
@@ -131,7 +143,7 @@ In claude.ai, add a custom connector with the URL `https://your-subdomain.ngrok-
 
 | Area | Choice |
 | --- | --- |
-| App | Rails 8, Hotwire, Tailwind CSS |
+| App | Rails 8.1, Hotwire, Tailwind CSS |
 | Database | PostgreSQL, pgvector (added in the RAG lesson) |
 | LLM library and provider | RubyLLM, Groq (free tier) |
 | Embeddings | Ollama (local) |
@@ -139,7 +151,7 @@ In claude.ai, add a custom connector with the URL `https://your-subdomain.ngrok-
 | Observability | OpenTelemetry, Langfuse |
 | Evals | eval-ruby, rspec-agents |
 
-Gems are added in the lesson that needs them, not all at once. The hand-written loop in Lesson 4 talks to Groq through one small `LlmClient`. From Lesson 5 on the app uses RubyLLM, so changing provider is a config change.
+Gems are added in the lesson that needs them, not all at once. The agent the app uses, `SupportAgent`, is a RubyLLM agent (since lesson 2), so changing provider is a config change. Lesson 4 also wrote the same loop by hand, talking to Groq through one small `LlmClient`; it is kept for learning and nothing depends on it.
 
 ## Roadmap
 
@@ -203,6 +215,10 @@ Customer messages for routing and evals (from Lesson 7) come from the [Bitext cu
 ## Scope
 
 This is a learning project about building a reliable AI agent, not a complete support product. Real Shopify or BigCommerce integration, multi-modal input and new eval tooling are out of scope for now.
+
+Today the agent only reads: it cannot search policies yet (lesson 6), and nothing it does changes data (write tools arrive in lesson 9). Its answers have not been measured beyond the hand-checked questions above; the evals come in lesson 10.
+
+**Built on:** [RubyLLM](https://rubyllm.com) for the agent and tools, the [MCP Ruby SDK](https://github.com/modelcontextprotocol/ruby-sdk) for the server, [Groq](https://groq.com)'s free tier for the model, and the Olist and Bitext datasets credited above.
 
 ## More
 
