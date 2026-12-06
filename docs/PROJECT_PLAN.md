@@ -76,9 +76,9 @@ The rule is compose, do not rebuild: use existing libraries and spend the time o
 | Evals | eval-ruby, rspec-agents | Existing Ruby gems for RAG and agent evals |
 | Tests | RSpec | Normal code tests |
 
-All LLM calls go through one small `LlmClient` class, so switching between Groq, Gemini or Claude is a config change.
+All LLM calls go through RubyLLM (`SupportAgent` in `app/agents/`), so switching between Groq, Gemini or Claude is a config change.
 
-**Exception:** in Lesson 4 the agent loop is written by hand, without any framework, so the reasoning loop is understood before RubyLLM is used for it.
+**Exception:** in Lesson 4 the same agent loop is also written by hand, without any framework, so the reasoning loop is understood and not only used. It talks to Groq through one small `LlmClient` and is kept for learning; nothing else depends on it.
 
 **Decision to make:** Solid Queue + Solid Cache (no Redis, simpler for learners) or Sidekiq + Redis (common in companies). Suggested: Rails 8 defaults for the course, with a short note on Sidekiq as the alternative.
 
