@@ -103,10 +103,12 @@ final sale item: order 4
 duplicate charge: order 5
 ```
 
+Each planted order gets a whole timeline (purchased, shipped, estimated, delivered) counted back from the day you run the task, so its story reads in order. Those dates are saved, not recalculated, so they drift as days pass: a package "delayed 13 days" today is delayed 43 days a month from now. Rerun `bin/rails data:plant_scenarios` before a demo or an eval run. It is safe to rerun: it plants on the same orders and does not stack extra duplicate charges.
+
 3. Check that everything works:
 
 ```bash
-bundle exec rspec    # 99 examples, 0 failures
+bundle exec rspec    # 100 examples, 0 failures
 ```
 
 For a quick try, `LIMIT=200 bin/rails data:import_olist` loads only 200 customers and their orders in under a minute. There is no chat or web screen yet, so there is nothing to open in a browser. The agent runs from the Rails console (lessons 2 and 3), and Claude can use the tools through MCP (below).

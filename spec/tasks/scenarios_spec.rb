@@ -2,8 +2,16 @@ require "rails_helper"
 require "rake"
 
 RSpec.describe "data:plant_scenarios" do
+  # Olist-like dates, years before today, so the spec catches scenarios that move only some of them
   let!(:orders) do
-    create_list(:order, 5).each do |order|
+    create_list(
+      :order, 5,
+      purchased_at: Time.zone.parse("2018-03-01 10:00"),
+      approved_at: Time.zone.parse("2018-03-01 11:00"),
+      shipped_at: Time.zone.parse("2018-03-05 09:00"),
+      delivered_at: Time.zone.parse("2018-03-12 15:00"),
+      estimated_delivery_at: Time.zone.parse("2018-03-20")
+    ).each do |order|
       create(:order_item, order: order)
       create(:payment, order: order)
     end
@@ -31,7 +39,20 @@ RSpec.describe "data:plant_scenarios" do
 
     expect(delayed.shipped_at).to be < 12.days.ago
     expect(delayed.delivered_at).to be_nil
+    expect(delayed.estimated_delivery_at).to be < Time.current
     expect(delayed.shipment.status).to eq("in_transit")
+  end
+
+  it "gives every dated scenario a timeline that reads in order" do
+    plant_scenarios
+
+    orders.first(4).each do |order|
+      order.reload
+      expect(order.approved_at).to be >= order.purchased_at
+      expect(order.shipped_at).to be >= order.approved_at
+      expect(order.estimated_delivery_at).to be > order.shipped_at
+      expect(order.delivered_at).to be > order.shipped_at if order.delivered_at
+    end
   end
 
   it "plants a lost package: carrier status exception" do

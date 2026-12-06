@@ -57,6 +57,8 @@ For every answer, check three things:
 - Prices have no currency, so Claude shows `$` for Brazilian reais (R$).
 - Planted scenarios keep Olist's 2018 purchase dates but get shipping dates relative to the seed
   day, so an order appears to ship years after purchase, and the relative dates go stale.
+  Fixed 2026-12-06: each planted order now gets its whole timeline from one reference "today",
+  and the README says to rerun `data:plant_scenarios` before demos and evals.
 - Without a policy tool, Claude reasons about return windows from general knowledge.
 - An unfiltered `search_orders` lists the 10 newest orders, so older problem orders can be hidden
   (B3). Only `total` hints that more exist. A later fix: return counts by status with the list.
