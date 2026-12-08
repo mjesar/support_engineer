@@ -10,7 +10,10 @@ http_interactions:
         Answer in plain language, in a few sentences.\nWhen a customer asks about
         a specific order, look it up with your tools before\nanswering. Base every
         answer on what the tools return. If a tool returns an\nerror or no data, say
-        so and do not guess. Never invent order numbers,\ndelivery dates or policies.\n"},{"role":"user","content":"Where
+        so and do not guess. Never invent order numbers,\ndelivery dates or policies.\n\nWhen
+        a customer asks what is allowed, search the policies first and name the\npolicy
+        your answer comes from. If the sections you get back do not answer the\nquestion,
+        say you could not find a policy on it. Do not guess a yes or a no.\n"},{"role":"user","content":"Where
         is my order 4242?"}],"stream":false,"tools":[{"type":"function","function":{"name":"get_order","description":"Looks
         up one order by its id. Returns its status, purchase, shipping and delivery
         dates, and the items with name, category, price and whether they are final
@@ -51,7 +54,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 08 Dec 2026 14:25:27 GMT
+      - Tue, 08 Dec 2026 14:31:55 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -71,35 +74,35 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '8000'
       X-Ratelimit-Remaining-Requests:
-      - '989'
+      - '983'
       X-Ratelimit-Remaining-Tokens:
-      - '7174'
+      - '6583'
       X-Ratelimit-Reset-Requests:
-      - 15m50.4s
+      - 24m28.8s
       X-Ratelimit-Reset-Tokens:
-      - 6.194s
+      - 10.627s
       X-Request-Id:
-      - req_01m9b0q32kef7svr1sr8x3vzh3
+      - req_01m9b12y6yeegtfr0v9ynvnrsy
       Via:
       - 1.1 google
       Cf-Cache-Status:
       - DYNAMIC
       Set-Cookie:
-      - __cf_bm=hb4fCiolAxy0WqzguS3ZzHtaeCEhaMGmN1xiJ12_4fU-1796739927.1098304-1.0.1.1-J4XzGoXxzXyHW5B0vKvrdcWg0i9T99qDUGZ2FQjPVlovevPo2Edz9Liboxf6hLxnEKSo34_zSrc54XC52VUlaX18t0JBJu5ftyHed04D.jih36bRDvui.u3ZdXPizuhB;
+      - __cf_bm=sqx97BlvBl_DsZO1u7eCTYvaVtiPIssglTSGY7CUsec-1796740315.343396-1.0.1.1-eyfg_k4d2gYeeomuDy3L49fcfj4Pi0AiPgmVlAXQRIXpSFmVKftO0U.YOZg2OkqOQg8nSeBspdYd.b.j7CBkxui464gpfVWwBg6rIxaVK9z_LG7TyCPfbABKYeEWDw4i;
         HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=groq.com; Expires=Tue,
-        08 Dec 2026 14:55:27 GMT
+        08 Dec 2026 15:01:55 GMT
       Strict-Transport-Security:
       - max-age=15552000
       Cf-Ray:
-      - a66c70806d9dd8c3-KHI
+      - a66c79faedd103e8-KHI
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-e1fc5c12-2eb4-4a84-bb7e-8389661560f6","object":"chat.completion","created":1796739927,"model":"openai/gpt-oss-120b","choices":[{"index":0,"message":{"role":"assistant","tool_calls":[{"id":"fc_3df1649f-5020-4f53-918f-675ef3619e1b","type":"function","function":{"name":"get_order","arguments":"{\"order_id\":4242}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"queue_time":0.376508756,"prompt_tokens":618,"prompt_time":0.041994699,"completion_tokens":79,"completion_time":0.166017407,"total_tokens":697,"total_time":0.208012106,"completion_tokens_details":{"reasoning_tokens":50}},"usage_breakdown":null,"system_fingerprint":"fp_dee443f41b","x_groq":{"id":"req_01m9b0q32kef7svr1sr8x3vzh3","seed":1075099718},"service_tier":"on_demand"}
+      string: '{"id":"chatcmpl-b0c30878-f715-46be-8e3f-474e3b5c00a7","object":"chat.completion","created":1796740315,"model":"openai/gpt-oss-120b","choices":[{"index":0,"message":{"role":"assistant","tool_calls":[{"id":"fc_0b39314c-9b00-406e-9fe4-1da04d259dee","type":"function","function":{"name":"get_order","arguments":"{\"order_id\":4242}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"queue_time":0.302975518,"prompt_tokens":672,"prompt_time":0.092452166,"completion_tokens":93,"completion_time":0.197717029,"total_tokens":765,"total_time":0.290169195,"completion_tokens_details":{"reasoning_tokens":64}},"usage_breakdown":null,"system_fingerprint":"fp_bb691ea66b","x_groq":{"id":"req_01m9b12y6yeegtfr0v9ynvnrsy","seed":474419303},"service_tier":"on_demand"}
 
         '
-  recorded_at: Tue, 08 Dec 2026 14:25:27 GMT
+  recorded_at: Tue, 08 Dec 2026 14:31:56 GMT
 - request:
     method: post
     uri: https://api.groq.com/openai/v1/chat/completions
@@ -110,8 +113,11 @@ http_interactions:
         Answer in plain language, in a few sentences.\nWhen a customer asks about
         a specific order, look it up with your tools before\nanswering. Base every
         answer on what the tools return. If a tool returns an\nerror or no data, say
-        so and do not guess. Never invent order numbers,\ndelivery dates or policies.\n"},{"role":"user","content":"Where
-        is my order 4242?"},{"role":"assistant","content":"","tool_calls":[{"id":"fc_3df1649f-5020-4f53-918f-675ef3619e1b","type":"function","function":{"name":"get_order","arguments":"{\"order_id\":4242}"}}]},{"role":"tool","content":"{\"id\":4242,\"status\":\"shipped\",\"purchased_at\":\"2026-09-20T00:00:00.000Z\",\"shipped_at\":\"2026-09-24T00:00:00.000Z\",\"delivered_at\":null,\"estimated_delivery_at\":\"2026-10-01T00:00:00.000Z\",\"items\":[]}","tool_call_id":"fc_3df1649f-5020-4f53-918f-675ef3619e1b"}],"stream":false,"tools":[{"type":"function","function":{"name":"get_order","description":"Looks
+        so and do not guess. Never invent order numbers,\ndelivery dates or policies.\n\nWhen
+        a customer asks what is allowed, search the policies first and name the\npolicy
+        your answer comes from. If the sections you get back do not answer the\nquestion,
+        say you could not find a policy on it. Do not guess a yes or a no.\n"},{"role":"user","content":"Where
+        is my order 4242?"},{"role":"assistant","content":"","tool_calls":[{"id":"fc_0b39314c-9b00-406e-9fe4-1da04d259dee","type":"function","function":{"name":"get_order","arguments":"{\"order_id\":4242}"}}]},{"role":"tool","content":"{\"id\":4242,\"status\":\"shipped\",\"purchased_at\":\"2026-09-20T00:00:00.000Z\",\"shipped_at\":\"2026-09-24T00:00:00.000Z\",\"delivered_at\":null,\"estimated_delivery_at\":\"2026-10-01T00:00:00.000Z\",\"items\":[]}","tool_call_id":"fc_0b39314c-9b00-406e-9fe4-1da04d259dee"}],"stream":false,"tools":[{"type":"function","function":{"name":"get_order","description":"Looks
         up one order by its id. Returns its status, purchase, shipping and delivery
         dates, and the items with name, category, price and whether they are final
         sale.","parameters":{"type":"object","properties":{"order_id":{"type":"integer","description":"The
@@ -151,7 +157,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 08 Dec 2026 14:25:28 GMT
+      - Tue, 08 Dec 2026 14:31:56 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -171,35 +177,35 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '8000'
       X-Ratelimit-Remaining-Requests:
-      - '988'
+      - '982'
       X-Ratelimit-Remaining-Tokens:
-      - '6458'
+      - '5813'
       X-Ratelimit-Reset-Requests:
-      - 17m16.8s
+      - 25m55.199s
       X-Ratelimit-Reset-Tokens:
-      - 11.565s
+      - 16.402s
       X-Request-Id:
-      - req_01m9b0q3t4e8ab86a8dh4ek2rh
+      - req_01m9b12yyren08zhxafycpbykt
       Via:
       - 1.1 google
       Cf-Cache-Status:
       - DYNAMIC
       Set-Cookie:
-      - __cf_bm=rPGnFHf_wZfcVwOJVG7eKegMDzPIUF65_aXwPwoHIbI-1796739927.8584068-1.0.1.1-fN_mwy9ycEUWITMphWasvuewLk7EyHz_ZdalVJhFzdUA0XNpo_IBtKv26Tz4aVX_04tQCW4UZ_Rpc6uoy3BjsevGKqYlV6.qdd6FFYaQeyzJ_DJjyh0pU4bXd_g8T0SA;
+      - __cf_bm=.8siuMDlzz2M41LQG4O6iCoqi7M7fCpEzCnm_qFtvk4-1796740316.101358-1.0.1.1-SNuxGOGn4BS7s99HHRIH2bJDSRLnp5veHci50PFNKBn02POFPUaC6WjTy6wColY1Cyl3qWClmDxDVQd4dYmeOw15UF9j36e1vKmNmJOgmC4Apdll0SxXKvcBePA20iR_;
         HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=groq.com; Expires=Tue,
-        08 Dec 2026 14:55:28 GMT
+        08 Dec 2026 15:01:56 GMT
       Strict-Transport-Security:
       - max-age=15552000
       Cf-Ray:
-      - a66c70851a445b2e-KHI
+      - a66c79ff9c682704-KHI
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-04b24ab6-25a0-4080-ba59-224a1a7d2174","object":"chat.completion","created":1796739928,"model":"openai/gpt-oss-120b","choices":[{"index":0,"message":{"role":"assistant","tool_calls":[{"id":"fc_3c1a08ae-0963-4d44-8625-0534d49ef298","type":"function","function":{"name":"get_shipment","arguments":"{\"order_id\":4242}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"queue_time":0.30735902,"prompt_tokens":724,"prompt_time":0.040943194,"completion_tokens":55,"completion_time":0.118231533,"total_tokens":779,"total_time":0.159174727,"completion_tokens_details":{"reasoning_tokens":34}},"usage_breakdown":null,"system_fingerprint":"fp_02b0d31eca","x_groq":{"id":"req_01m9b0q3t4e8ab86a8dh4ek2rh","seed":265659829},"service_tier":"on_demand"}
+      string: '{"id":"chatcmpl-f83f78e9-1e93-4228-9dd5-97bebe3d99d3","object":"chat.completion","created":1796740316,"model":"openai/gpt-oss-120b","choices":[{"index":0,"message":{"role":"assistant","tool_calls":[{"id":"fc_1b1de743-ac45-498e-ba90-2b508e5dbeeb","type":"function","function":{"name":"get_shipment","arguments":"{\"order_id\":4242}"}}]},"logprobs":null,"finish_reason":"tool_calls"}],"usage":{"queue_time":0.373361412,"prompt_tokens":778,"prompt_time":0.03455415,"completion_tokens":78,"completion_time":0.258609146,"total_tokens":856,"total_time":0.293163296,"prompt_tokens_details":{"cached_tokens":512},"completion_tokens_details":{"reasoning_tokens":57}},"usage_breakdown":null,"system_fingerprint":"fp_a655021f7d","x_groq":{"id":"req_01m9b12yyren08zhxafycpbykt","seed":1681245914},"service_tier":"on_demand"}
 
         '
-  recorded_at: Tue, 08 Dec 2026 14:25:28 GMT
+  recorded_at: Tue, 08 Dec 2026 14:31:56 GMT
 - request:
     method: post
     uri: https://api.groq.com/openai/v1/chat/completions
@@ -210,9 +216,12 @@ http_interactions:
         Answer in plain language, in a few sentences.\nWhen a customer asks about
         a specific order, look it up with your tools before\nanswering. Base every
         answer on what the tools return. If a tool returns an\nerror or no data, say
-        so and do not guess. Never invent order numbers,\ndelivery dates or policies.\n"},{"role":"user","content":"Where
-        is my order 4242?"},{"role":"assistant","content":"","tool_calls":[{"id":"fc_3df1649f-5020-4f53-918f-675ef3619e1b","type":"function","function":{"name":"get_order","arguments":"{\"order_id\":4242}"}}]},{"role":"tool","content":"{\"id\":4242,\"status\":\"shipped\",\"purchased_at\":\"2026-09-20T00:00:00.000Z\",\"shipped_at\":\"2026-09-24T00:00:00.000Z\",\"delivered_at\":null,\"estimated_delivery_at\":\"2026-10-01T00:00:00.000Z\",\"items\":[]}","tool_call_id":"fc_3df1649f-5020-4f53-918f-675ef3619e1b"},{"role":"assistant","content":"","tool_calls":[{"id":"fc_3c1a08ae-0963-4d44-8625-0534d49ef298","type":"function","function":{"name":"get_shipment","arguments":"{\"order_id\":4242}"}}]},{"role":"tool","content":"{\"error\":\"Order
-        4242 has no shipment\"}","tool_call_id":"fc_3c1a08ae-0963-4d44-8625-0534d49ef298"}],"stream":false,"tools":[{"type":"function","function":{"name":"get_order","description":"Looks
+        so and do not guess. Never invent order numbers,\ndelivery dates or policies.\n\nWhen
+        a customer asks what is allowed, search the policies first and name the\npolicy
+        your answer comes from. If the sections you get back do not answer the\nquestion,
+        say you could not find a policy on it. Do not guess a yes or a no.\n"},{"role":"user","content":"Where
+        is my order 4242?"},{"role":"assistant","content":"","tool_calls":[{"id":"fc_0b39314c-9b00-406e-9fe4-1da04d259dee","type":"function","function":{"name":"get_order","arguments":"{\"order_id\":4242}"}}]},{"role":"tool","content":"{\"id\":4242,\"status\":\"shipped\",\"purchased_at\":\"2026-09-20T00:00:00.000Z\",\"shipped_at\":\"2026-09-24T00:00:00.000Z\",\"delivered_at\":null,\"estimated_delivery_at\":\"2026-10-01T00:00:00.000Z\",\"items\":[]}","tool_call_id":"fc_0b39314c-9b00-406e-9fe4-1da04d259dee"},{"role":"assistant","content":"","tool_calls":[{"id":"fc_1b1de743-ac45-498e-ba90-2b508e5dbeeb","type":"function","function":{"name":"get_shipment","arguments":"{\"order_id\":4242}"}}]},{"role":"tool","content":"{\"error\":\"Order
+        4242 has no shipment\"}","tool_call_id":"fc_1b1de743-ac45-498e-ba90-2b508e5dbeeb"}],"stream":false,"tools":[{"type":"function","function":{"name":"get_order","description":"Looks
         up one order by its id. Returns its status, purchase, shipping and delivery
         dates, and the items with name, category, price and whether they are final
         sale.","parameters":{"type":"object","properties":{"order_id":{"type":"integer","description":"The
@@ -252,7 +261,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 08 Dec 2026 14:25:29 GMT
+      - Tue, 08 Dec 2026 14:31:58 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -272,32 +281,32 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '8000'
       X-Ratelimit-Remaining-Requests:
-      - '987'
+      - '981'
       X-Ratelimit-Remaining-Tokens:
-      - '5732'
+      - '5536'
       X-Ratelimit-Reset-Requests:
-      - 18m43.2s
+      - 27m21.6s
       X-Ratelimit-Reset-Tokens:
-      - 17.009s
+      - 18.48s
       X-Request-Id:
-      - req_01m9b0q4cyeg7ak8dbkwg66a94
+      - req_01m9b12zqtesjvtxhmfztj54yr
       Via:
       - 1.1 google
       Cf-Cache-Status:
       - DYNAMIC
       Set-Cookie:
-      - __cf_bm=vRnJsQ6NcvLT7Pt30njhNzqzQk_BZoVboz95xs7j2zE-1796739928.4647593-1.0.1.1-pEzRWoPS93rw4TPasVlz.gm6rGQM.GZtyceIkOep91k5E.Co5jShamxmmpmzZ6yr4k2cheCcN4EFLklz2FcZ1QS5o.c1iGuqFY0JNebpVo3np2eOa.NxjijeXjtwhst7;
+      - __cf_bm=hmb06KRasPeDrKi93T9ih1ZtLwJ09ug96z2lJ9N_OzM-1796740316.906409-1.0.1.1-ZKbdaLqT5EdLCdbVZv33Ikl91T_tJ3CG3ptSlV5YexGLKlMF3Aud_7ejrV6sSzq9ZKesHNGnk_rKpcOU36WX7Vx8HRZm1qA0mWEGiR_6ElvCCpADSs1GAxXSWKg_5BoK;
         HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=groq.com; Expires=Tue,
-        08 Dec 2026 14:55:29 GMT
+        08 Dec 2026 15:01:58 GMT
       Strict-Transport-Security:
       - max-age=15552000
       Cf-Ray:
-      - a66c7088efcb97a4-KHI
+      - a66c7a04acb8a07f-KHI
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
       string: !binary |-
-        eyJpZCI6ImNoYXRjbXBsLTgzYzkyYjViLWVlNDctNDg0My1iMzE1LWFkMmZmMzA0ZjJhZCIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTY3Mzk5MjksIm1vZGVsIjoib3BlbmFpL2dwdC1vc3MtMTIwYiIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiWW91ciBvcmRlcuKAryM0MjQyIGhhcyBiZWVuIHNoaXBwZWQgYW5kIGlzIGV4cGVjdGVkIHRvIGFycml2ZSBvbuKAr09jdG9iZXLigK8xLOKArzIwMjYuIEF0IHRoaXMgdGltZSB3ZSBkb27igJl0IGhhdmUgYSB0cmFja2luZyBudW1iZXIgb3IgY2FycmllciBkZXRhaWxzIGF2YWlsYWJsZS4gSWYgeW91IG5lZWQgZnVydGhlciBhc3Npc3RhbmNlLCBwbGVhc2UgbGV0IHVzIGtub3cuIn0sImxvZ3Byb2JzIjpudWxsLCJmaW5pc2hfcmVhc29uIjoic3RvcCJ9XSwidXNhZ2UiOnsicXVldWVfdGltZSI6MC4yNDUzNTAyMTgsInByb21wdF90b2tlbnMiOjc2MywicHJvbXB0X3RpbWUiOjAuMDM3MTM3NzU0LCJjb21wbGV0aW9uX3Rva2VucyI6MTQyLCJjb21wbGV0aW9uX3RpbWUiOjAuMjk3MjczODQsInRvdGFsX3Rva2VucyI6OTA1LCJ0b3RhbF90aW1lIjowLjMzNDQxMTU5NCwiY29tcGxldGlvbl90b2tlbnNfZGV0YWlscyI6eyJyZWFzb25pbmdfdG9rZW5zIjo4M319LCJ1c2FnZV9icmVha2Rvd24iOm51bGwsInN5c3RlbV9maW5nZXJwcmludCI6ImZwXzkwNjIwZWRkOTYiLCJ4X2dyb3EiOnsiaWQiOiJyZXFfMDFtOWIwcTRjeWVnN2FrOGRia3dnNjZhOTQiLCJzZWVkIjo5NjAwNTc0NTl9LCJzZXJ2aWNlX3RpZXIiOiJvbl9kZW1hbmQifQo=
-  recorded_at: Tue, 08 Dec 2026 14:25:29 GMT
+        eyJpZCI6ImNoYXRjbXBsLWFjZjJjNmMwLWNlYjctNGIyZC04MmZhLWVmZmEyMjA2ZWU5MiIsIm9iamVjdCI6ImNoYXQuY29tcGxldGlvbiIsImNyZWF0ZWQiOjE3OTY3NDAzMTgsIm1vZGVsIjoib3BlbmFpL2dwdC1vc3MtMTIwYiIsImNob2ljZXMiOlt7ImluZGV4IjowLCJtZXNzYWdlIjp7InJvbGUiOiJhc3Npc3RhbnQiLCJjb250ZW50IjoiWW91ciBvcmRlcuKAryM0MjQyIGhhcyBiZWVuIHNoaXBwZWQuIFRoZSBlc3RpbWF0ZWQgZGVsaXZlcnkgZGF0ZSBpc+KAr09jdG9iZXLigK8xLOKArzIwMjYuIEF0IHRoaXMgdGltZSB3ZSBkb27igJl0IGhhdmUgYW55IGFkZGl0aW9uYWwgc2hpcG1lbnQgZGV0YWlscyAoc3VjaCBhcyBhIHRyYWNraW5nIG51bWJlcikgYXZhaWxhYmxlLiBJZiB5b3UgbmVlZCBmdXJ0aGVyIGFzc2lzdGFuY2UsIHBsZWFzZSBsZXQgdXMga25vdy4ifSwibG9ncHJvYnMiOm51bGwsImZpbmlzaF9yZWFzb24iOiJzdG9wIn1dLCJ1c2FnZSI6eyJxdWV1ZV90aW1lIjowLjI0NTgzNDAwNiwicHJvbXB0X3Rva2VucyI6ODE3LCJwcm9tcHRfdGltZSI6MC4yMDAzMzA2MjcsImNvbXBsZXRpb25fdG9rZW5zIjoxMzEsImNvbXBsZXRpb25fdGltZSI6MC43NjAzODI3MzcsInRvdGFsX3Rva2VucyI6OTQ4LCJ0b3RhbF90aW1lIjowLjk2MDcxMzM2NCwicHJvbXB0X3Rva2Vuc19kZXRhaWxzIjp7ImNhY2hlZF90b2tlbnMiOjUxMn0sImNvbXBsZXRpb25fdG9rZW5zX2RldGFpbHMiOnsicmVhc29uaW5nX3Rva2VucyI6Njd9fSwidXNhZ2VfYnJlYWtkb3duIjpudWxsLCJzeXN0ZW1fZmluZ2VycHJpbnQiOiJmcF9iYjY5MWVhNjZiIiwieF9ncm9xIjp7ImlkIjoicmVxXzAxbTliMTJ6cXRlc2p2dHhobWZ6dGo1NHlyIiwic2VlZCI6NDQ4NTA3NjY0fSwic2VydmljZV90aWVyIjoib25fZGVtYW5kIn0K
+  recorded_at: Tue, 08 Dec 2026 14:31:58 GMT
 recorded_with: VCR 6.4.1

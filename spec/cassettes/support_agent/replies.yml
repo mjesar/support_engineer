@@ -10,7 +10,10 @@ http_interactions:
         Answer in plain language, in a few sentences.\nWhen a customer asks about
         a specific order, look it up with your tools before\nanswering. Base every
         answer on what the tools return. If a tool returns an\nerror or no data, say
-        so and do not guess. Never invent order numbers,\ndelivery dates or policies.\n"},{"role":"user","content":"Say
+        so and do not guess. Never invent order numbers,\ndelivery dates or policies.\n\nWhen
+        a customer asks what is allowed, search the policies first and name the\npolicy
+        your answer comes from. If the sections you get back do not answer the\nquestion,
+        say you could not find a policy on it. Do not guess a yes or a no.\n"},{"role":"user","content":"Say
         hi"}],"stream":false,"tools":[{"type":"function","function":{"name":"get_order","description":"Looks
         up one order by its id. Returns its status, purchase, shipping and delivery
         dates, and the items with name, category, price and whether they are final
@@ -51,7 +54,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Tue, 08 Dec 2026 14:25:26 GMT
+      - Tue, 08 Dec 2026 14:31:55 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -71,34 +74,34 @@ http_interactions:
       X-Ratelimit-Limit-Tokens:
       - '8000'
       X-Ratelimit-Remaining-Requests:
-      - '990'
+      - '984'
       X-Ratelimit-Remaining-Tokens:
-      - '7233'
+      - '7191'
       X-Ratelimit-Reset-Requests:
-      - 14m24s
+      - 23m2.4s
       X-Ratelimit-Reset-Tokens:
-      - 5.752s
+      - 6.067s
       X-Request-Id:
-      - req_01m9b0q2jves78ts97d2f62haf
+      - req_01m9b12xgrefa8xggkfsrwthmt
       Via:
       - 1.1 google
       Cf-Cache-Status:
       - DYNAMIC
       Set-Cookie:
-      - __cf_bm=XcZFAJ81HMBvRkvhWkmPLWQi2j7rXQVZOf_g7awIXTU-1796739926.6024787-1.0.1.1-8H8hzLA01HVZL88z1sjeYMT6tdxQUHiakfBhQd0PeY94CUUI4DtA5E_YWKebNlKqYbKKIwlpK4LgoUXpxcEujSsEWNLPuobbDWpgSfUEJy7_Jd.3MtYuHIiIUaCZHbEG;
+      - __cf_bm=6XX_0If6U7uBvv6UYYpmoIbVN7U.KyoL7zN0FF1Pn9Q-1796740314.6260664-1.0.1.1-8_Fg2Q1ztyvZ2fTLCGA1P0rXNkurUqSNtZBCsl5ViFMR3P10T337CGYh9XLZbi1RVK_eKXTWmgOkFc2maNIQxuh1tIoGn7DuLnvcIwjy8T6XRU1TrOk6cadimE4_eZen;
         HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=groq.com; Expires=Tue,
-        08 Dec 2026 14:55:26 GMT
+        08 Dec 2026 15:01:55 GMT
       Strict-Transport-Security:
       - max-age=15552000
       Cf-Ray:
-      - a66c707d48fea07f-KHI
+      - a66c79f66ead34e9-KHI
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-8f628f36-1596-4ee5-808a-e37bf19bd26a","object":"chat.completion","created":1796739926,"model":"openai/gpt-oss-120b","choices":[{"index":0,"message":{"role":"assistant","content":"Hello!
-        How can I help you today?"},"logprobs":null,"finish_reason":"stop"}],"usage":{"queue_time":0.245166099,"prompt_tokens":612,"prompt_time":0.00953642,"completion_tokens":31,"completion_time":0.06429669,"total_tokens":643,"total_time":0.07383311,"prompt_tokens_details":{"cached_tokens":512},"completion_tokens_details":{"reasoning_tokens":13}},"usage_breakdown":null,"system_fingerprint":"fp_8655ddce88","x_groq":{"id":"req_01m9b0q2jves78ts97d2f62haf","seed":1063212216},"service_tier":"on_demand"}
+      string: '{"id":"chatcmpl-4dd36000-d011-4340-a0e1-4db33bafb13e","object":"chat.completion","created":1796740315,"model":"openai/gpt-oss-120b","choices":[{"index":0,"message":{"role":"assistant","content":"Hello!
+        How can I help you today?"},"logprobs":null,"finish_reason":"stop"}],"usage":{"queue_time":0.403749542,"prompt_tokens":666,"prompt_time":0.094047403,"completion_tokens":30,"completion_time":0.062863484,"total_tokens":696,"total_time":0.156910887,"completion_tokens_details":{"reasoning_tokens":12}},"usage_breakdown":null,"system_fingerprint":"fp_86dc843b12","x_groq":{"id":"req_01m9b12xgrefa8xggkfsrwthmt","seed":122435257},"service_tier":"on_demand"}
 
         '
-  recorded_at: Tue, 08 Dec 2026 14:25:26 GMT
+  recorded_at: Tue, 08 Dec 2026 14:31:55 GMT
 recorded_with: VCR 6.4.1
