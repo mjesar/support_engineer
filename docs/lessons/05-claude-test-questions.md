@@ -55,6 +55,9 @@ For every answer, check three things:
 ## Known issues these questions exposed
 
 - Prices have no currency, so Claude shows `$` for Brazilian reais (R$).
+  Fixed 2026-12-08: `GetOrder` returns `currency: "BRL"` next to each price.
+- `get_order` returns item prices but no freight or payments. Asked what the customer paid for the
+  item in order 2, Claude said 118.70 BRL (the item price); the payment was 141.46, with 22.76 freight.
 - Planted scenarios keep Olist's 2018 purchase dates but get shipping dates relative to the seed
   day, so an order appears to ship years after purchase, and the relative dates go stale.
   Fixed 2026-12-06: each planted order now gets its whole timeline from one reference "today",

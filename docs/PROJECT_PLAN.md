@@ -267,7 +267,7 @@ The project choice is locked. New project plans from other tools are not conside
 - [x] Lesson 2: the first LLM call and structured output, tagged `lesson-02`. Details: [lessons/02-first-llm-call.md](lessons/02-first-llm-call.md)
 - [x] Lesson 3: tool calling with read tools, tagged `lesson-03`. Details: [lessons/03-read-tools.md](lessons/03-read-tools.md)
 - [x] Lesson 4: the agent loop, written by hand with no framework, tagged `lesson-04`. Details: [lessons/04-agent-loop.md](lessons/04-agent-loop.md)
-- [ ] Lesson 5: MCP server and Claude connector (branch `lesson-05-mcp-server`)
+- [x] Lesson 5: MCP server and Claude connector, tagged `lesson-05`
   - [x] Add the official `mcp` gem
   - [x] One `MCP::Tool` wrapper per read tool in `app/mcp_tools/`, each calling the same service as the agent, with `tool_name` set so the names match the agent's (`get_order`, `get_customer`, `get_shipment`, `search_orders`)
   - [x] Console proof: `MCP::Server#handle_json` answers `tools/list` and `tools/call`, rejects an unknown tool and validates arguments against the schema
@@ -281,5 +281,5 @@ The project choice is locked. New project plans from other tools are not conside
   - [x] All 16 connector test questions run, results in [lessons/05-claude-test-questions.md](lessons/05-claude-test-questions.md)
   - [x] Specs: each MCP tool (found, not found), the token verifier, the server rules and one request through `/mcp` (34 examples)
   - [x] Lesson page ([lessons/05-mcp-server.md](lessons/05-mcp-server.md)) with the request path and a "what broke" section, FAQ entries, README connect steps, gem-gap check
-  - [ ] Pull request merged and tag `lesson-05`
+  - [x] Pull request merged and tag `lesson-05`
   - Found by Claude, fixed on their own branches before lesson 6: planted scenario dates mix 2018 and 2026 and go stale (`fix-planted-scenario-dates`); prices have no currency, so Claude shows $ for R$ (`add-currency-to-order-prices`)
