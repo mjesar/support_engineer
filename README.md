@@ -249,7 +249,7 @@ Customer messages for routing and evals (from Lesson 7) come from the [Bitext cu
 
 This is a learning project about building a reliable AI agent, not a complete support product. Real Shopify or BigCommerce integration, multi-modal input and new eval tooling are out of scope for now.
 
-Today the agent only reads: nothing it does changes data (write tools arrive in lesson 9). It can still miss a step, such as checking the shipment before answering a return question (lesson 7). Its answers have not been measured beyond the hand-checked questions above; the evals come in lesson 10.
+Today the agent only reads: nothing it does changes data (write tools arrive in lesson 9). It does not yet combine order data and policies reliably: asked about the lost order 2, it checked the shipment but did not search the policies (lesson 7). Its answers have not been measured beyond the hand-checked questions above; the evals come in lesson 10.
 
 **Built on:** [RubyLLM](https://rubyllm.com) for the agent and tools, the [MCP Ruby SDK](https://github.com/modelcontextprotocol/ruby-sdk) for the server, [Groq](https://groq.com)'s free tier for the model, and the Olist and Bitext datasets credited above.
 
