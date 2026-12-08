@@ -28,10 +28,15 @@ http_interactions:
         does not know their order id, then call get_order for the details of one order.","parameters":{"type":"object","properties":{"customer_id":{"type":"integer","description":"The
         customer id, for example 68585"},"status":{"type":"string","description":"Only
         orders with this status: created, approved, invoiced, processing, shipped,
-        delivered, canceled or unavailable"}},"required":["customer_id"],"additionalProperties":false,"strict":true}}}],"include_reasoning":false}'
+        delivered, canceled or unavailable"}},"required":["customer_id"],"additionalProperties":false,"strict":true}}},{"type":"function","function":{"name":"search_policies","description":"Searches
+        the store''s policies on returns, shipping, refunds and membership. Returns
+        the three closest sections with their source, heading and text. Use it before
+        telling a customer what is or is not allowed. The closest sections are always
+        returned, even when none answers the question.","parameters":{"type":"object","properties":{"question":{"type":"string","description":"The
+        policy question in plain words, for example: can opened perfume be returned?"}},"required":["question"],"additionalProperties":false,"strict":true}}}],"include_reasoning":false}'
     headers:
       User-Agent:
-      - Faraday v2.14.4
+      - Faraday v2.15.1
       Authorization:
       - Bearer <GROQ_API_KEY>
       Content-Type:
@@ -46,7 +51,7 @@ http_interactions:
       message: OK
     headers:
       Date:
-      - Sat, 10 Oct 2026 12:11:20 GMT
+      - Tue, 08 Dec 2026 14:25:26 GMT
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -60,40 +65,40 @@ http_interactions:
       Vary:
       - Origin
       X-Groq-Region:
-      - bom
+      - dmm
       X-Ratelimit-Limit-Requests:
       - '1000'
       X-Ratelimit-Limit-Tokens:
       - '8000'
       X-Ratelimit-Remaining-Requests:
-      - '995'
+      - '990'
       X-Ratelimit-Remaining-Tokens:
-      - '6409'
+      - '7233'
       X-Ratelimit-Reset-Requests:
-      - 7m12s
+      - 14m24s
       X-Ratelimit-Reset-Tokens:
-      - 11.932s
+      - 5.752s
       X-Request-Id:
-      - req_01m4jvk3x1e41tj4e6x2n8a58j
-      Set-Cookie:
-      - __cf_bm=cKDlFsoSu1bbkpVcnV.kkesCRIKIdGmo349jULlzwGg-1791634280.3150678-1.0.1.1-Z1Jp8kvEhjlLqE._GNmUdZLMt4cLNjfC3kV9Yf7765WiWI3yOVzy.TzCf_dJsspHAymD.qEYqf1rJe9Q2IqjtipoxGVkvCVT4sjCkTD7yT7YhVFTGu8q2Sg_f3vtikiX;
-        HttpOnly; SameSite=None; Secure; Path=/; Domain=groq.com; Expires=Sat, 10
-        Oct 2026 12:41:20 GMT
+      - req_01m9b0q2jves78ts97d2f62haf
       Via:
       - 1.1 google
-      Strict-Transport-Security:
-      - max-age=15552000
       Cf-Cache-Status:
       - DYNAMIC
+      Set-Cookie:
+      - __cf_bm=XcZFAJ81HMBvRkvhWkmPLWQi2j7rXQVZOf_g7awIXTU-1796739926.6024787-1.0.1.1-8H8hzLA01HVZL88z1sjeYMT6tdxQUHiakfBhQd0PeY94CUUI4DtA5E_YWKebNlKqYbKKIwlpK4LgoUXpxcEujSsEWNLPuobbDWpgSfUEJy7_Jd.3MtYuHIiIUaCZHbEG;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=groq.com; Expires=Tue,
+        08 Dec 2026 14:55:26 GMT
+      Strict-Transport-Security:
+      - max-age=15552000
       Cf-Ray:
-      - a48586ebfe93fd9b-SIN
+      - a66c707d48fea07f-KHI
       Alt-Svc:
       - h3=":443"; ma=86400
     body:
       encoding: ASCII-8BIT
-      string: '{"id":"chatcmpl-76e8d576-518d-4d7e-84a4-06c19c0b19ab","object":"chat.completion","created":1791634280,"model":"openai/gpt-oss-120b","choices":[{"index":0,"message":{"role":"assistant","content":"Hello!
-        How can I help you today?"},"logprobs":null,"finish_reason":"stop"}],"usage":{"queue_time":0.212930092,"prompt_tokens":1032,"prompt_time":0.000307074,"completion_tokens":29,"completion_time":0.061247206,"total_tokens":1061,"total_time":0.06155428,"prompt_tokens_details":{"cached_tokens":512},"completion_tokens_details":{"reasoning_tokens":11}},"usage_breakdown":null,"system_fingerprint":"fp_c3da0d4bb9","x_groq":{"id":"req_01m4jvk3x1e41tj4e6x2n8a58j","seed":1146155698},"service_tier":"on_demand"}
+      string: '{"id":"chatcmpl-8f628f36-1596-4ee5-808a-e37bf19bd26a","object":"chat.completion","created":1796739926,"model":"openai/gpt-oss-120b","choices":[{"index":0,"message":{"role":"assistant","content":"Hello!
+        How can I help you today?"},"logprobs":null,"finish_reason":"stop"}],"usage":{"queue_time":0.245166099,"prompt_tokens":612,"prompt_time":0.00953642,"completion_tokens":31,"completion_time":0.06429669,"total_tokens":643,"total_time":0.07383311,"prompt_tokens_details":{"cached_tokens":512},"completion_tokens_details":{"reasoning_tokens":13}},"usage_breakdown":null,"system_fingerprint":"fp_8655ddce88","x_groq":{"id":"req_01m9b0q2jves78ts97d2f62haf","seed":1063212216},"service_tier":"on_demand"}
 
         '
-  recorded_at: Sat, 10 Oct 2026 12:11:20 GMT
-recorded_with: VCR 6.4.0
+  recorded_at: Tue, 08 Dec 2026 14:25:26 GMT
+recorded_with: VCR 6.4.1
