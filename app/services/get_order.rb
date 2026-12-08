@@ -1,4 +1,7 @@
 class GetOrder
+  # Olist is a Brazilian store, so every price is in reais.
+  CURRENCY = "BRL"
+
   def self.call(order_id)
     new(order_id).call
   end
@@ -37,6 +40,7 @@ class GetOrder
       name: item.product.name,
       category: item.product.category,
       price: item.price.to_f,
+      currency: CURRENCY,
       final_sale: item.product.final_sale
     }
   end
