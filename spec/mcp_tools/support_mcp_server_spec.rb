@@ -23,7 +23,7 @@ RSpec.describe SupportMcpServer do
 
     tools = JSON.parse(post_tools_list.body).dig("result", "tools")
 
-    expect(tools.map { _1["name"] }).to eq(%w[get_order get_customer get_shipment search_orders])
+    expect(tools.map { _1["name"] }).to eq(%w[get_order get_customer get_shipment search_orders search_policies])
   end
 
   context "with a token set" do
