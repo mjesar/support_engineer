@@ -74,6 +74,7 @@ end
 
 gem "csv"
 gem "ruby_llm"
+gem "neighbor"
 gem "faraday"
 
 gem "mcp", "~> 1.7"

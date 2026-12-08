@@ -10,9 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_07_133706) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_134206) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+  enable_extension "vector"
 
   create_table "customers", force: :cascade do |t|
     t.string "olist_customer_unique_id", null: false
