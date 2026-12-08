@@ -129,7 +129,8 @@ Claude also found bugs that are outside this lesson. They are fixed on their own
 lesson 6:
 
 - **Prices have no currency.** `price: 23.4` reached Claude as "$23.40", but Olist prices are Brazilian
-  reais (R$).
+  reais (R$). Fixed 2026-12-08: `GetOrder` returns `currency: "BRL"` next to each price, and Claude now
+  answers "118.70 BRL" for order 2.
 - **Planted dates mix years.** The scenario task moves shipping dates to the seeding day but keeps
   Olist's 2018 purchase dates, so Claude reported an order "shipped eight years after it was bought".
   The relative dates also go stale: order 3 was 40 days past delivery when seeded and 99 days by the

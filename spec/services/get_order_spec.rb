@@ -16,7 +16,7 @@ RSpec.describe GetOrder do
     it "returns each item with name, category, price and final sale flag" do
       item = described_class.call(order.id)[:items].first
 
-      expect(item).to eq(name: "Ergonomic Wooden Chair", category: "furniture_decor", price: 59.9, final_sale: false)
+      expect(item).to eq(name: "Ergonomic Wooden Chair", category: "furniture_decor", price: 59.9, currency: "BRL", final_sale: false)
     end
 
     it "does not return fields the model does not need" do
