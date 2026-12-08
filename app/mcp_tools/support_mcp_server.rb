@@ -1,5 +1,5 @@
 class SupportMcpServer
-  TOOLS = [ GetOrderMcpTool, GetCustomerMcpTool, GetShipmentMcpTool, SearchOrdersMcpTool ].freeze
+  TOOLS = [ GetOrderMcpTool, GetCustomerMcpTool, GetShipmentMcpTool, SearchOrdersMcpTool, SearchPoliciesMcpTool ].freeze
 
   # Stateless with plain JSON replies: every request stands alone, so it works across Puma workers
   # and code reloads, and needs no session store. These read tools need nothing kept between calls.

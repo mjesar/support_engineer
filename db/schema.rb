@@ -10,9 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_07_133706) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_140406) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+  enable_extension "vector"
 
   create_table "customers", force: :cascade do |t|
     t.string "olist_customer_unique_id", null: false
@@ -61,6 +62,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_07_133706) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["order_id"], name: "index_payments_on_order_id"
+  end
+
+  create_table "policy_chunks", force: :cascade do |t|
+    t.string "source", null: false
+    t.string "heading", null: false
+    t.text "content", null: false
+    t.vector "embedding", limit: 768, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "products", force: :cascade do |t|

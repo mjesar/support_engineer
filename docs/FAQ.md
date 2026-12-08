@@ -219,7 +219,7 @@ What sits behind each tool is a separate choice:
 | Approach | What it is | In this project |
 | --- | --- | --- |
 | Plain tools | A fixed Ruby class runs a fixed query (`Order.find_by(id:)`) and returns a few named fields | Lessons 3 to 5: `GetOrder`, `GetCustomer`, `GetShipment`, `SearchOrders` |
-| RAG | Search policy text by meaning (chunks, embeddings, pgvector) and return the best passages | Lesson 6: a `PolicySearch` tool. Once it exists, it can get an MCP wrapper like any other tool |
+| RAG | Search policy text by meaning (chunks, embeddings, pgvector) and return the best passages | Lesson 6: `SearchPolicies`, with an agent wrapper and an MCP wrapper like any other tool |
 | Text-to-SQL | The model writes the SQL itself | Not used on purpose |
 
 Why no text-to-SQL: the model could read any table or column (emails, addresses), write a slow or wrong
@@ -323,3 +323,46 @@ They do **not** make anything safe. A server can lie, and a client can ignore th
 tells clients not to trust annotations from servers they do not trust. Safety has to be enforced on the
 server: here, only read tools are in the `TOOLS` allowlist, and the write tools in lesson 9 will need an
 approval checked in Ruby, whatever the client does.
+
+## What is chunking, and why not embed the whole document?
+
+Chunking means cutting a long document into small pieces, so a search can return just the piece it needs. It
+is like opening a cookbook at one recipe instead of reading the whole book.
+
+| Chunk size | What goes wrong |
+| --- | --- |
+| Whole file | Many topics blur into one vector, and the model has to read everything to find one rule |
+| One sentence | The context is lost: "The 14 days apply to members too." means nothing alone |
+| One section | One topic with its full rule. This is what `PolicyChunker` does |
+
+Sections work here because the policies have clear headings. Text without headings is often cut every few
+hundred words, with some overlap so a rule is not split in half.
+
+## Why does RAG need a second model?
+
+The two models do different jobs. An **embedding model** turns text into numbers, so texts with a similar
+meaning can be found. A **chat model** reads text and writes an answer.
+
+| Job | In this project |
+| --- | --- |
+| Find the right policy section | `nomic-embed-text`, run locally by Ollama |
+| Read it and answer | `openai/gpt-oss-120b` on Groq, or Claude through MCP |
+
+pgvector does not create the numbers. It stores and compares them. Policies and questions must go through the
+same embedding model, so changing the model means running `bin/rails policies:index` again, and a migration
+if the new vectors have a different size.
+
+## Does RAG stop the model from inventing answers?
+
+It helps, but not by itself. A vector search always returns its closest results, even when none of them
+answers the question. Asked about price matching, which no policy mentions, our agent got three unrelated
+sections and answered "We don't offer price-matching". It sounded right and was invented.
+
+Three things help:
+
+- **A prompt rule:** if the sections do not answer the question, say so. This fixed the case above.
+- **Naming the source**, so a person can check the rule.
+- **Evals** with questions the documents do not answer, because one good reply proves little (lesson 10).
+
+A fixed score cut-off did not work: a wrong section can score almost as high for one question as the right
+section does for another.

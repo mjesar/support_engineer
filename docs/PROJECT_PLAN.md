@@ -258,10 +258,10 @@ The project choice is locked. New project plans from other tools are not conside
 - [ ] Licenses of the Twitter support dataset checked (Olist done: CC BY-NC-SA 4.0; Bitext done: CDLA-Sharing-1.0, text at https://cdla.dev/sharing-1-0/, use and results are unrestricted, publishing the data itself requires the same license and credit)
 - [x] Groq free-tier limits checked (2026-10-09, read from the response headers for `openai/gpt-oss-120b`, not from the console): 1000 requests (the reset time suggests per day) and 8000 tokens per minute. The token limit is the tight one: long prompts, tool results and RAG context in later lessons will hit it, and so will eval runs with many cases
 - [x] RubyLLM support for Groq confirmed (2026-10-08): no native provider, use the OpenAI-compatible route (`openai_api_base` set to Groq's OpenAI endpoint, `provider: :openai`, `assume_model_exists: true`, per the RubyLLM docs). Verified in the console on 2026-10-09 with ruby_llm 2.1.0: also set `config.openai_protocol = :chat_completions`, because 2.x defaults OpenAI to the Responses API and Groq rejects its `include` field. `llama-3.3-70b-versatile` is gone from Groq; `openai/gpt-oss-120b` answers. Structured output verified in the console on 2026-10-09: `openai/gpt-oss-120b` returns a hash that matches a Schematist schema through `chat.with_schema(...)` and `reply.parsed`
-- [ ] RubyLLM support for Ollama embeddings confirmed
+- [x] RubyLLM support for Ollama embeddings confirmed (2026-12-08, RubyLLM 2.2.3, `nomic-embed-text`, 768 dimensions)
 - [ ] Blog platform chosen (DEV.to suggested)
 
-## 12. Current step: Lesson 5
+## 12. Current step: Lesson 6
 
 - [x] Lesson 1: a normal Rails app with real and planted data, tagged `lesson-01`. Details: [lessons/01-data-model-and-import.md](lessons/01-data-model-and-import.md)
 - [x] Lesson 2: the first LLM call and structured output, tagged `lesson-02`. Details: [lessons/02-first-llm-call.md](lessons/02-first-llm-call.md)
@@ -283,3 +283,6 @@ The project choice is locked. New project plans from other tools are not conside
   - [x] Lesson page ([lessons/05-mcp-server.md](lessons/05-mcp-server.md)) with the request path and a "what broke" section, FAQ entries, README connect steps, gem-gap check
   - [x] Pull request merged and tag `lesson-05`
   - Found by Claude, fixed on their own branches before lesson 6: planted scenario dates mix 2018 and 2026 and go stale (`fix-planted-scenario-dates`); prices have no currency, so Claude shows $ for R$ (`add-currency-to-order-prices`)
+- [ ] 🔶 Lesson 6: RAG over policy documents (branch `lesson-06-rag-policies`). Details: [lessons/06-rag-policies.md](lessons/06-rag-policies.md)
+  - [x] Policies, chunking, embeddings, index task, `search_policies` for the agent and for Claude, specs, lesson page
+  - [ ] Pull request merged and tag `lesson-06`

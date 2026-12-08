@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Finding the rule for order 2 on a map of meaning</title>
+  <desc id="desc">A map of meaning, drawn from real distances. Once: four policy files are cut into 27 sections, and Ollama turns each section into 768 numbers, stored in PostgreSQL. For every question: Ollama turns the question, my parcel never came, into 768 numbers with the same model, which puts it at the centre of the map. The three nearest sections are Late deliveries at distance 0.33, Marked as delivered but not received at 0.33 and Lost packages at 0.34. The next nearest of the 27 is at 0.43. The shipment of order 2 has a carrier exception, so of those three the Lost packages rule applies: a free replacement, once a team member approves.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2dd4bf"/></marker>
+  </defs>
+  <rect width="1200" height="700" rx="16" fill="#0f172a"/>
+  <text x="40" y="48" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="26" font-weight="700" fill="#e2e8f0">Finding the rule for order 2 on a map of meaning</text>
+  <text x="40" y="76" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#94a3b8">Each dot is one policy section. The closer it is to the question, the closer its meaning.</text>
+
+  <!-- Once -->
+  <text x="40" y="134" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#e2e8f0">Once: put the policies on the map</text>
+  <rect x="40" y="150" width="130" height="96" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <text x="105" y="182" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" fill="#e2e8f0">4 policies</text>
+  <text x="105" y="206" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">Markdown files</text>
+  <rect x="200" y="150" width="130" height="96" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <text x="265" y="182" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" fill="#e2e8f0">27 sections</text>
+  <text x="265" y="206" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#e2e8f0">PolicyChunker</text>
+  <rect x="360" y="150" width="130" height="96" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <text x="425" y="182" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" fill="#e2e8f0">Ollama</text>
+  <text x="425" y="206" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">768 numbers</text>
+  <text x="425" y="226" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">per section</text>
+  <path d="M170,198 H198" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M330,198 H358" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M490,198 H604" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Every question -->
+  <text x="40" y="332" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#e2e8f0">Every question: find its neighbours</text>
+  <rect x="40" y="348" width="290" height="74" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <text x="185" y="380" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" fill="#e2e8f0">&#8220;my parcel never came&#8221;</text>
+  <text x="185" y="404" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">the customer of order 2</text>
+  <rect x="360" y="348" width="130" height="74" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <text x="425" y="380" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" fill="#e2e8f0">Ollama</text>
+  <text x="425" y="404" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">same model</text>
+  <path d="M330,385 H358" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- The map: distance from the centre is the real cosine distance -->
+  <circle cx="790" cy="385" r="160" fill="#134e4a" fill-opacity="0.55" stroke="#2dd4bf" stroke-width="2"/>
+  <path d="M490,385 H778" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle cx="908.2" cy="316.7" r="8" fill="#2dd4bf"/>
+  <text x="965.775" y="321.733" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">Late deliveries <tspan fill="#99f6e4">0.33</tspan></text>
+  <circle cx="927.4" cy="385.0" r="8" fill="#2dd4bf"/>
+  <text x="965.775" y="381" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">Marked as delivered</text>
+  <text x="965.775" y="399" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">but not received <tspan fill="#99f6e4">0.33</tspan></text>
+  <circle cx="912.2" cy="455.6" r="8" fill="#2dd4bf"/>
+  <text x="965.775" y="460.55" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">Lost packages <tspan fill="#99f6e4">0.34</tspan></text>
+  <circle cx="877.7" cy="220.1" r="6" fill="#64748b"/>
+  <circle cx="915.8" cy="245.3" r="6" fill="#64748b"/>
+  <circle cx="917.7" cy="526.9" r="6" fill="#64748b"/>
+  <circle cx="885.5" cy="564.5" r="6" fill="#64748b"/>
+  <circle cx="827.1" cy="559.6" r="6" fill="#64748b"/>
+  <circle cx="804.9" cy="598.2" r="6" fill="#64748b"/>
+  <circle cx="783.3" cy="577.4" r="6" fill="#64748b"/>
+  <circle cx="757.2" cy="618.4" r="6" fill="#64748b"/>
+  <circle cx="743.0" cy="573.5" r="6" fill="#64748b"/>
+  <circle cx="712.2" cy="598.7" r="6" fill="#64748b"/>
+  <circle cx="701.6" cy="558.4" r="6" fill="#64748b"/>
+  <circle cx="675.1" cy="555.3" r="6" fill="#64748b"/>
+  <circle cx="587.7" cy="349.3" r="6" fill="#64748b"/>
+  <circle cx="558.2" cy="314.1" r="6" fill="#64748b"/>
+  <circle cx="598.5" cy="299.8" r="6" fill="#64748b"/>
+  <circle cx="574.8" cy="255.7" r="6" fill="#64748b"/>
+  <circle cx="605.9" cy="241.2" r="6" fill="#64748b"/>
+  <circle cx="619.2" cy="214.2" r="6" fill="#64748b"/>
+  <circle cx="645.6" cy="200.2" r="6" fill="#64748b"/>
+  <circle cx="743.7" cy="167.0" r="6" fill="#64748b"/>
+  <circle cx="771.8" cy="125.4" r="6" fill="#64748b"/>
+  <circle cx="805.9" cy="158.1" r="6" fill="#64748b"/>
+  <circle cx="841.8" cy="141.4" r="6" fill="#64748b"/>
+  <circle cx="870.3" cy="164.3" r="6" fill="#64748b"/>
+  <circle cx="790" cy="385" r="8" fill="#e2e8f0"/>
+  <text x="790" y="367" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">the question</text>
+  <text x="932" y="235" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">shipping</text>
+  <text x="1160" y="134" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#e2e8f0">PostgreSQL</text>
+  <text x="1160" y="155" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#94a3b8">policy_chunks, pgvector</text>
+  <path d="M831,567 L847,592" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="852" y="602" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">next nearest 0.43</text>
+  <text x="730" y="647" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">returns</text>
+  <text x="558" y="257" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">refunds</text>
+  <text x="798" y="113" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">membership</text>
+
+  <!-- Answer -->
+  <text x="40" y="518" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="700" fill="#e2e8f0">Then: the order's facts pick one of the 3</text>
+  <rect x="40" y="534" width="450" height="96" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+  <text x="265" y="566" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" fill="#e2e8f0">Lost packages applies</text>
+  <text x="265" y="590" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#e2e8f0">get_shipment(2) says: carrier exception</text>
+  <text x="265" y="610" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">so: a free replacement, once a team member approves</text>
+  <path d="M658,474 L558,582 H492" fill="none" stroke="#2dd4bf" stroke-width="2" marker-end="url(#teal)"/>
+  <text x="40" y="676" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#94a3b8">Drawn from a real run on 2026-12-08. Distance from the centre is the cosine distance; direction only groups the dots by policy.</text>
+</svg>
