@@ -366,3 +366,23 @@ Three things help:
 
 A fixed score cut-off did not work: a wrong section can score almost as high for one question as the right
 section does for another.
+
+## Why did lesson 7 replace `Triage` with `Route`?
+
+Lesson 2's `Triage` put each message under one label (`order_status`, `refund`, `complaint` or `other`), and
+`NextStep` turned that label into one action. Lesson 7's `Route` asks two separate yes/no questions instead:
+does the message need order data, and does it need the store's policies?
+
+- **A message can need both.** "My parcel never came. It is order 2. What can you do?" is about an order and
+  about the lost-parcel rule at the same time. One label could not say that, and in lesson 6 the agent looked
+  up the order but skipped the policy.
+- **Each answer is something the code acts on.** If `needs_policy` is true, the code fetches the policy
+  sections. A label like `complaint` needed a second class (`NextStep`) to mean anything.
+- **One file instead of two that must agree.** `Triage` and `NextStep` had to list the same labels, and a spec
+  existed only to catch them drifting apart. `Route` has no mapping to keep in step.
+- **Small questions are easier for the model.** Each field carries a description that says exactly when it is
+  true, so the model answers two narrow questions instead of picking one of four broad labels.
+
+The lesson: a router should output decisions the code acts on, not a label that describes the message. What
+was given up is the `complaint` signal for a human handoff. If lesson 9 needs it, it comes back as another
+yes/no field the code acts on.
