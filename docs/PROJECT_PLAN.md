@@ -261,7 +261,7 @@ The project choice is locked. New project plans from other tools are not conside
 - [x] RubyLLM support for Ollama embeddings confirmed (2026-12-08, RubyLLM 2.2.3, `nomic-embed-text`, 768 dimensions)
 - [ ] Blog platform chosen (DEV.to suggested)
 
-## 12. Current step: Lesson 6
+## 12. Current step: Lesson 7
 
 - [x] Lesson 1: a normal Rails app with real and planted data, tagged `lesson-01`. Details: [lessons/01-data-model-and-import.md](lessons/01-data-model-and-import.md)
 - [x] Lesson 2: the first LLM call and structured output, tagged `lesson-02`. Details: [lessons/02-first-llm-call.md](lessons/02-first-llm-call.md)
@@ -283,6 +283,12 @@ The project choice is locked. New project plans from other tools are not conside
   - [x] Lesson page ([lessons/05-mcp-server.md](lessons/05-mcp-server.md)) with the request path and a "what broke" section, FAQ entries, README connect steps, gem-gap check
   - [x] Pull request merged and tag `lesson-05`
   - Found by Claude, fixed on their own branches before lesson 6: planted scenario dates mix 2018 and 2026 and go stale (`fix-planted-scenario-dates`); prices have no currency, so Claude shows $ for R$ (`add-currency-to-order-prices`)
-- [ ] 🔶 Lesson 6: RAG over policy documents (branch `lesson-06-rag-policies`). Details: [lessons/06-rag-policies.md](lessons/06-rag-policies.md)
-  - [x] Policies, chunking, embeddings, index task, `search_policies` for the agent and for Claude, specs, lesson page
-  - [ ] Pull request merged and tag `lesson-06`
+- [x] Lesson 6: RAG over policy documents, tagged `lesson-06`. Details: [lessons/06-rag-policies.md](lessons/06-rag-policies.md)
+- [ ] 🔶 Lesson 7: routing, tools, RAG or both (branch `lesson-07-routing`)
+  - [ ] `Router`: its own chat with no tools, returning `needs_order_data`, `needs_policy` and a `summary` through a schema. It replaces lesson 2's `Triage` and `NextStep`
+  - [ ] When `needs_policy` is true, code runs the policy search with the question and puts the sections in the agent's context (guaranteed retrieval, not left to the model)
+  - [ ] Soft allowlist for now: the agent keeps all read tools, so a wrong route cannot block an order lookup. A strict per-route allowlist comes with the write tools in lesson 9
+  - [ ] Prompt rule: only offer actions there is a tool for
+  - [ ] Test cases from lesson 6: "My parcel never came. It is order 2. What can you do?" (needs order data and policy) and "Can I return order 2?" (needs the shipment too)
+  - [ ] Specs, lesson page, FAQ entries
+  - [ ] Pull request merged and tag `lesson-07`

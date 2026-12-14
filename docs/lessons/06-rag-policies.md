@@ -8,7 +8,7 @@ This lesson puts the rules on a **map of meaning**, where texts about the same t
 answer a question, find its place on the map and read what is nearby. This is called RAG (retrieval-augmented
 generation): find the right text first, then let the model answer from it.
 
-Last updated: 2026-12-08
+Last updated: 2026-12-14
 
 ## Status
 
@@ -21,7 +21,7 @@ Last updated: 2026-12-08
 - [x] Wrappers for the agent (`SearchPoliciesTool`) and for Claude (`SearchPoliciesMcpTool`)
 - [x] A prompt rule: name the policy, and say so when no policy answers
 - [x] Specs: 11 new examples, none of which needs Ollama
-- [ ] Pull request merged and tag `lesson-06`
+- [x] Pull request merged and tag `lesson-06`
 
 ## How it works
 
