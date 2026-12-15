@@ -1,0 +1,91 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.groq.com/openai/v1/chat/completions
+    body:
+      encoding: UTF-8
+      string: '{"model":"openai/gpt-oss-120b","messages":[{"role":"user","content":"My
+        parcel never came. It is order 2. What can you do?"}],"stream":false,"response_format":{"type":"json_schema","json_schema":{"name":"Route","schema":{"type":"object","properties":{"needs_order_data":{"type":"boolean","description":"True
+        when the message is about a specific order, shipment, delivery or customer
+        account, so it needs a lookup."},"needs_policy":{"type":"boolean","description":"True
+        when the answer depends on store rules: returns, refunds, shipping, lost or
+        late parcels, or membership."},"summary":{"type":"string","description":"One
+        short sentence saying what the customer wants."}},"required":["needs_order_data","needs_policy","summary"],"additionalProperties":false},"strict":true}}}'
+    headers:
+      User-Agent:
+      - Faraday v2.15.1
+      Authorization:
+      - Bearer <GROQ_API_KEY>
+      Content-Type:
+      - application/json
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Tue, 15 Dec 2026 11:46:35 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Cache-Control:
+      - private, max-age=0, no-store, no-cache, must-revalidate
+      Server:
+      - cloudflare
+      Vary:
+      - Origin
+      X-Groq-Region:
+      - dmm
+      X-Ratelimit-Limit-Requests:
+      - '100'
+      X-Ratelimit-Limit-Tokens:
+      - '8000'
+      X-Ratelimit-Remaining-Requests:
+      - '92'
+      X-Ratelimit-Remaining-Tokens:
+      - '7608'
+      X-Ratelimit-Reset-Requests:
+      - 1h55m12s
+      X-Ratelimit-Reset-Tokens:
+      - 2.94s
+      X-Request-Id:
+      - req_01m9wrd6s5e11s1s8002h4g86d
+      Via:
+      - 1.1 google
+      Cf-Cache-Status:
+      - DYNAMIC
+      Set-Cookie:
+      - __cf_bm=z4txZdRrTiCBcbjX9N9jWYsN5TTY0YuIDImXr2PUmKI-1797335194.3910403-1.0.1.1-C.Y.m2VzE4iq3OoJydO54L8ruNsfUnikCBJdn7iDjlI3at3.kb8cuo3bXpMmy2dIBaFx181xR.lAXviBi8iwqTayJgLBhRDehyBDFtWaZDSZwLLe1K3XIyOCnmQ5VHm1;
+        HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=groq.com; Expires=Tue,
+        15 Dec 2026 12:16:35 GMT
+      Strict-Transport-Security:
+      - max-age=15552000
+      Cf-Ray:
+      - a6a53564edb5e89f-KHI
+      Alt-Svc:
+      - h3=":443"; ma=86400
+    body:
+      encoding: ASCII-8BIT
+      string: '{"id":"chatcmpl-29d86c33-2241-46ee-84b3-6a653198235c","object":"chat.completion","created":1797335195,"model":"openai/gpt-oss-120b","choices":[{"index":0,"message":{"role":"assistant","content":"{\"needs_order_data\":true,\"needs_policy\":true,\"summary\":\"Customer
+        reports missing parcel for order 2 and requests resolution.\"}","reasoning":"We
+        need to output JSON with fields: needs_order_data (bool), needs_policy (bool),
+        summary (string). Determine: The user says parcel never came, refers to order
+        2. This is about a specific order, needing lookup. Also involves policy (lost
+        parcel, shipping). So both true. summary: \"Customer reports missing parcel
+        for order 2 and asks for assistance.\" Must be one short sentence. Maybe \"Customer
+        reports missing parcel for order 2.\" That''s short. Should we include mention
+        of asking what can be done? Could be \"Customer reports missing parcel for
+        order 2 and requests resolution.\" That''s okay. Ensure JSON compact, no extra
+        spaces. Output only JSON."},"logprobs":null,"finish_reason":"stop"}],"usage":{"queue_time":0.298164111,"prompt_tokens":254,"prompt_time":0.009717724,"completion_tokens":178,"completion_time":0.376125345,"total_tokens":432,"total_time":0.385843069,"completion_tokens_details":{"reasoning_tokens":139}},"usage_breakdown":null,"system_fingerprint":"fp_c868cf1eaa","x_groq":{"id":"req_01m9wrd6s5e11s1s8002h4g86d","seed":604786914},"service_tier":"on_demand"}
+
+        '
+  recorded_at: Tue, 15 Dec 2026 11:46:35 GMT
+recorded_with: VCR 6.4.1
