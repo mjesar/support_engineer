@@ -285,9 +285,9 @@ The project choice is locked. New project plans from other tools are not conside
   - Found by Claude, fixed on their own branches before lesson 6: planted scenario dates mix 2018 and 2026 and go stale (`fix-planted-scenario-dates`); prices have no currency, so Claude shows $ for R$ (`add-currency-to-order-prices`)
 - [x] Lesson 6: RAG over policy documents, tagged `lesson-06`. Details: [lessons/06-rag-policies.md](lessons/06-rag-policies.md)
 - [ ] 🔶 Lesson 7: routing, tools, RAG or both (branch `lesson-07-routing`)
-  - [ ] `Router`: its own chat with no tools, returning `needs_order_data`, `needs_policy` and a `summary` through a schema. It replaces lesson 2's `Triage` and `NextStep`
-  - [ ] When `needs_policy` is true, code runs the policy search with the question and puts the sections in the agent's context (guaranteed retrieval, not left to the model)
-  - [ ] Soft allowlist for now: the agent keeps all read tools, so a wrong route cannot block an order lookup. A strict per-route allowlist comes with the write tools in lesson 9
+  - [x] `Router`: its own chat with no tools, returning `needs_order_data`, `needs_policy` and a `summary` through a schema. It replaces lesson 2's `Triage` and `NextStep`
+  - [x] When `needs_policy` is true, code runs the policy search with the question and puts the sections in the agent's context (guaranteed retrieval, not left to the model)
+  - [x] Soft allowlist for now: the agent keeps all read tools, so a wrong route cannot block an order lookup. A strict per-route allowlist comes with the write tools in lesson 9
   - [ ] Prompt rule: only offer actions there is a tool for
   - [ ] Test cases from lesson 6: "My parcel never came. It is order 2. What can you do?" (needs order data and policy) and "Can I return order 2?" (needs the shipment too)
   - [ ] Specs, lesson page, FAQ entries

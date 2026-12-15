@@ -403,3 +403,24 @@ the AI wrote.
 
 This project does not need it: there are five small read tools and most questions use one to three of them.
 Routing solves a different problem, which is making sure a needed step (reading the policy) is never forgotten.
+
+## Why does Ruby decide that an order is late, and not the model?
+
+Because the question has one right answer, and code gives it every time. An order is late when its estimated
+delivery date has passed and it was not delivered. That is one line of Ruby.
+
+The model usually got it right, but not always. Asked about the same order twice, it once said that November 25
+"has not yet passed" when it was December 15. It knew today's date when asked directly. It still compared the two
+dates wrongly, and told the customer to wait for a parcel that was lost.
+
+So `get_order` returns `late: true`, and the model only has to read it. It also returns `shipment_status`, because
+the policy needs both facts: late plus a carrier exception means lost.
+
+A useful split:
+
+| Leave to code | Leave to the model |
+| --- | --- |
+| Dates, sums, counts, permissions | Understanding what the customer wants |
+| Anything with one right answer | Choosing words, explaining a rule |
+
+The router follows the same idea. The model judges what a message needs, and code makes sure it happens.

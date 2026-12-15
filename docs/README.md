@@ -15,6 +15,7 @@ lesson pages in order.
 | [lessons/05-mcp-server.md](lessons/05-mcp-server.md) | Lesson 5: the same tools served over MCP, how a request travels, the token check, and Claude's test results. |
 | [lessons/05-claude-test-questions.md](lessons/05-claude-test-questions.md) | Lesson 5: 16 questions for the Claude connector, the answers the data supports, and what they exposed. |
 | [lessons/06-rag-policies.md](lessons/06-rag-policies.md) | Lesson 6: policy search by meaning (chunks, embeddings, pgvector), and why search alone does not stop invented answers. |
+| [lessons/07-routing.md](lessons/07-routing.md) | Lesson 7: a router that says what a message needs, code that fetches the policy, and why Ruby decides what is late. |
 
 ## Conventions
 
