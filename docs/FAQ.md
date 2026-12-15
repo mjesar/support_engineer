@@ -386,3 +386,20 @@ does the message need order data, and does it need the store's policies?
 The lesson: a router should output decisions the code acts on, not a label that describes the message. What
 was given up is the `complaint` signal for a human handoff. If lesson 9 needs it, it comes back as another
 yes/no field the code acts on.
+
+## Is the router the same idea as Cloudflare's Code Mode?
+
+No. They differ in what the AI produces and who decides the next step.
+
+| | What the AI produces | Who decides what happens next |
+| --- | --- | --- |
+| **Routing** (`Router`) | A filled-in form: two yes/no answers and a summary | Our Ruby code |
+| **Tool calling** (`SupportAgent`) | One or more tool requests, then it reads the results | The AI, step by step |
+| **Code Mode** | A small program that calls the tools | The program the AI wrote, run in a sandbox |
+
+Code Mode helps when a task needs many tool calls. The program can pass one tool's result straight to the next,
+so the results do not all have to go back through the model. The cost is a safe sandbox for running code
+the AI wrote.
+
+This project does not need it: there are five small read tools and most questions use one to three of them.
+Routing solves a different problem, which is making sure a needed step (reading the policy) is never forgotten.
